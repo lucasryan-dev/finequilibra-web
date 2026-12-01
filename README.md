@@ -1,0 +1,43 @@
+# FinEquilibra Web
+
+Front-end do **FinEquilibra**, um app de finanças pessoais que organiza receitas e despesas pela regra 50/30/20 e, no futuro, vai conectar pessoas a profissionais de finanças.
+
+Feito em **HTML, CSS e JavaScript puro**, consumindo a API REST do projeto. Depois desta versão, o front será refeito em Angular.
+
+## 🔗 Projeto relacionado
+
+- **API (Java + Spring Boot):** [controle-financeiro-api](https://github.com/lucasryan-dev/controle-financeiro-api)
+- **API no ar (Swagger):** https://controle-financeiro-api-uq3h.onrender.com/swagger-ui.html
+
+## 🎨 Identidade visual
+
+O logo é um **F** com um sinal de igual em que as duas barras representam duas pessoas se encontrando: quem procura ajuda e o profissional. As cores seguem essa ideia em toda a interface:
+
+| Cor                    | Variável         | Significado                    |
+| ---------------------- | ---------------- | ------------------------------ |
+| Azul-marinho `#13213A` | `--marca`        | a marca, os botões e os textos |
+| Azul `#2F55C9`         | `--voce`         | tudo o que é do usuário        |
+| Laranja `#B4520F`      | `--profissional` | tudo o que é do profissional   |
+
+Tipografia: **Schibsted Grotesk**.
+
+## 📌 Status
+
+- [x] Tela de login (layout e estilo)
+- [ ] Login funcionando com a API e guardando o token
+- [ ] Início: resumo do mês e regra 50/30/20
+- [ ] Publicação do site
+- [ ] Lançamentos
+- [ ] Categorias
+- [ ] Versão em Angular
+
+## ▶️ Como rodar
+
+Abra a pasta no VS Code e use a extensão **Live Server** (botão "Go Live"). A página abre em `http://127.0.0.1:5500`.
+
+## 👤 Autor
+
+**Lucas Ryan**
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/lucas-ryan-33848524b/)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white)](https://github.com/lucasryan-dev)

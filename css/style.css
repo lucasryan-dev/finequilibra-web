@@ -1,0 +1,129 @@
+@import url("https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --marca: #13213a;
+  --voce: #2f55c9;
+  --profissional: #b4520f;
+  --fundo-suave: #f3f5f9;
+  --borda: #cbd1da;
+  --texto-suave: #55607a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #ffffff;
+  color: var(--marca);
+  font-family: "Schibsted Grotesk", Arial, sans-serif;
+}
+
+a {
+  color: var(--voce);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.login {
+  min-height: 100vh;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 32px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+}
+
+.login-apresentacao {
+  flex: 999 1 480px;
+  background-color: var(--fundo-suave);
+  border-radius: 24px;
+  padding: 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.frase {
+  margin: 0;
+  max-width: 520px;
+  font-size: 40px;
+  line-height: 1.2;
+  font-weight: 500;
+}
+
+.conexao {
+  width: 100%;
+}
+
+.login-formulario {
+  flex: 1 1 380px;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 32px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.login-formulario h1 {
+  font-size: 32px;
+  margin: 0;
+}
+
+.subtitulo {
+  color: var(--texto-suave);
+  margin: 8px 0 0;
+}
+
+.login-formulario form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.login-formulario label {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.login-formulario input {
+  height: 50px;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  padding: 0 14px;
+  font-size: 16px;
+  font-family: inherit;
+}
+
+.login-formulario button {
+  height: 52px;
+  border: none;
+  border-radius: 10px;
+  background-color: var(--voce);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: inherit;
+  margin-top: 8px;
+}
+
+#mensagem-erro {
+  color: var(--profissional);
+  font-size: 14px;
+  margin: 0;
+}
+.login-links {
+  padding-top: 24px;
+  border-top: 1px solid #e6e9ee;
+}
