@@ -23,8 +23,31 @@ async function buscarResumo(token, ano, mes) {
     },
   );
 
+    if (resposta.status === 401) {
+    throw new Error("SESSAO_EXPIRADA");
+  }
+
   if (!resposta.ok) {
     throw new Error("Não foi possível carregar o resumo do mês.");
+  }
+
+  return await resposta.json();
+}
+
+async function buscarDicas(token, ano, mes) {
+  const resposta = await fetch(
+    `${API_URL}/relatorios/dicas?ano=${ano}&mes=${mes}`,
+    {
+      headers: { Authorization: `Bearer ${token}` },
+    },
+  );
+
+  if (resposta.status === 401) {
+    throw new Error("SESSAO_EXPIRADA");
+  }
+
+  if (!resposta.ok) {
+    throw new Error("Não foi possível carregar as dicas do mês.");
   }
 
   return await resposta.json();

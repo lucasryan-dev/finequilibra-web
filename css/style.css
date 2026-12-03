@@ -26,6 +26,7 @@ a {
   text-decoration: none;
 }
 
+/* ===== Login ===== */
 .login {
   min-height: 100vh;
   max-width: 1200px;
@@ -110,7 +111,7 @@ a {
   height: 52px;
   border: none;
   border-radius: 10px;
-  background-color: var(--voce);
+  background-color: var(--marca);
   color: #ffffff;
   font-size: 16px;
   font-weight: 700;
@@ -145,11 +146,13 @@ a {
   font-size: 14px;
   margin: 0;
 }
+
 .login-links {
   padding-top: 24px;
   border-top: 1px solid #e6e9ee;
 }
 
+/* ===== Cabeçalho ===== */
 .cabecalho {
   border-bottom: 1px solid #dce0e6;
 }
@@ -178,7 +181,7 @@ a {
   border-bottom: 3px solid transparent;
 }
 
-.menu a [aria-current="page"] {
+.menu a[aria-current="page"] {
   color: var(--marca);
   font-weight: 700;
   border-bottom-color: var(--marca);
@@ -200,4 +203,108 @@ a {
   max-width: 1200px;
   margin: 0 auto;
   padding: 48px 32px;
+}
+
+/* ===== Resumo do mês ===== */
+.resumo {
+  max-width: 880px;
+}
+
+.mes {
+  color: var(--texto-suave);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.frase-resumo {
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 1.2;
+  margin-bottom: 40px;
+}
+
+.frase-resumo strong {
+  font-weight: 800;
+}
+
+.cor-voce {
+  color: var(--voce);
+}
+
+/* ===== Barra 50/30/20 ===== */
+.barra {
+  display: flex;
+  height: 18px;
+  border-radius: 9px;
+  overflow: hidden;
+  background-color: #eef1f5;
+  margin-bottom: 24px;
+}
+
+.barra-parte {
+  width: 0;
+  transition: width 0.6s;
+}
+
+.necessidades {
+  background-color: var(--voce);
+}
+
+.desejos {
+  background-color: #9db2ee;
+}
+
+.poupanca {
+  background-color: var(--marca);
+}
+
+/* ===== Cards dos grupos ===== */
+.grupos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+}
+
+.grupo-nome {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.bolinha {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.grupo-percentual {
+  font-size: 26px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.grupo-detalhe {
+  color: var(--texto-suave);
+  font-size: 14px;
+}
+
+/* ===== Celular ===== */
+@media (max-width: 700px) {
+  .frase-resumo {
+    font-size: 30px;
+  }
+
+  .grupos {
+    grid-template-columns: 1fr;
+  }
 }
