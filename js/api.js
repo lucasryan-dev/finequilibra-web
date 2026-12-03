@@ -1,0 +1,31 @@
+const API_URL = "https://controle-financeiro-api-uq3h.onrender.com";
+
+async function fazerLogin(email, senha) {
+  const resposta = await fetch(`${API_URL}/auth/login`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email: email, senha: senha }),
+  });
+
+  if (!resposta.ok) {
+    throw new Error("E-mail ou senha inválidos. Confira e tente de novo.");
+  }
+
+  const dados = await resposta.json();
+  return dados.token;
+}
+
+async function buscarResumo(token, ano, mes) {
+  const resposta = await fetch(
+    `${API_URL}/relatorios/resumo?ano=${ano}&mes=${mes}`,
+    {
+      headers: { Authorization: `Bearer ${token}` },
+    },
+  );
+
+  if (!resposta.ok) {
+    throw new Error("Não foi possível carregar o resumo do mês.");
+  }
+
+  return await resposta.json();
+}

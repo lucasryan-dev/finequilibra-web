@@ -24,7 +24,7 @@ Tipografia: **Schibsted Grotesk**.
 ## 📌 Status
 
 - [x] Tela de login (layout e estilo)
-- [ ] Login funcionando com a API e guardando o token
+- [x] Login funcionando com a API, com o token guardado no `localStorage`
 - [ ] Início: resumo do mês e regra 50/30/20
 - [ ] Publicação do site
 - [ ] Lançamentos
