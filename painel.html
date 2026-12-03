@@ -7,6 +7,30 @@
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
-    <h1>Você entrou! 🎉</h1>
+    <header class="cabecalho">
+      <div class="cabecalho-conteudo">
+        <div class="marca">
+          <img src="img/logo.svg" alt="" width="34" height="34" />
+          <span>FinEquilibra</span>
+        </div>
+
+        <nav class="menu" aria-label="Principal">
+          <a href="painel.html" aria-current="page">Início</a>
+          <a href="#">Lançamentos</a>
+          <a href="#">Categorias</a>
+        </nav>
+
+        <button type="button" id="botao-sair" class="botao-secundario">
+          Sair
+        </button>
+      </div>
+    </header>
+
+    <main class="pagina">
+      <p>Aqui vão entrar o resumo do mês e a regra 50/30/20.</p>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/painel.js"></script>
   </body>
 </html>

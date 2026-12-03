@@ -127,3 +127,55 @@ a {
   padding-top: 24px;
   border-top: 1px solid #e6e9ee;
 }
+
+.cabecalho {
+  border-bottom: 1px solid #dce0e6;
+}
+
+.cabecalho-conteudo {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+  min-height: 72px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.menu {
+  display: flex;
+  gap: 4px;
+}
+
+.menu a {
+  padding: 12px 14px;
+  color: var(--texto-suave);
+  font-weight: 500;
+  border-bottom: 3px solid transparent;
+}
+
+.menu a [aria-current="page"] {
+  color: var(--marca);
+  font-weight: 700;
+  border-bottom-color: var(--marca);
+}
+
+.botao-secundario {
+  padding: 10px 16px;
+  border: 1.5px solid var(--marca);
+  border-radius: 10px;
+  background-color: transparent;
+  color: var(--marca);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pagina {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 32px;
+}
