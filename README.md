@@ -27,11 +27,21 @@ Tipografia: **Schibsted Grotesk**.
 - [x] Login funcionando com a API, com o token guardado no `localStorage`
 - [x] Botão de login com retorno visual: estados de hover, clique e foco pelo teclado, e "Entrando..." enquanto a API responde
 - [x] Início: página protegida (sem token, volta para o login), cabeçalho e botão Sair
-- [ ] Início: resumo do mês e regra 50/30/20
+- [x] Início: resumo do mês (receitas, despesas e saldo) e regra 50/30/20 com barra animada e cards por grupo
+- [x] Sessão vencida: se a API responde 401, o token é apagado e o usuário volta para o login
+- [ ] Navegação entre meses
 - [ ] Publicação do site
 - [ ] Lançamentos
 - [ ] Categorias
 - [ ] Versão em Angular
+
+## 🧩 Como funciona
+
+| Arquivo        | Papel                                                                                                        |
+| -------------- | ------------------------------------------------------------------------------------------------------------ |
+| `js/api.js`    | Todas as chamadas à API (`fazerLogin`, `buscarResumo`, `buscarDicas`). Um 401 vira o erro `SESSAO_EXPIRADA`. |
+| `js/login.js`  | Envia o formulário, guarda o token e abre o Início.                                                          |
+| `js/painel.js` | Protege a página, busca o resumo e as dicas do mês e preenche a frase, a barra e os cards.                   |
 
 ## ▶️ Como rodar
 
