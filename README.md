@@ -25,6 +25,7 @@ Tipografia: **Schibsted Grotesk**.
 
 - [x] Tela de login (layout e estilo)
 - [x] Login funcionando com a API, com o token guardado no `localStorage`
+- [x] Botão de login com retorno visual: estados de hover, clique e foco pelo teclado, e "Entrando..." enquanto a API responde
 - [x] Início: página protegida (sem token, volta para o login), cabeçalho e botão Sair
 - [ ] Início: resumo do mês e regra 50/30/20
 - [ ] Publicação do site

@@ -116,6 +116,28 @@ a {
   font-weight: 700;
   font-family: inherit;
   margin-top: 8px;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    transform 0.1s;
+}
+
+.login-formulario button:hover {
+  background-color: #22355a;
+}
+
+.login-formulario button:active {
+  transform: scale(0.98);
+}
+
+.login-formulario button:focus-visible {
+  outline: 3px solid var(--voce);
+  outline-offset: 2px;
+}
+
+.login-formulario button:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 
 #mensagem-erro {
