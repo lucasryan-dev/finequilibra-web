@@ -49,6 +49,11 @@ function mudarMes(quantidade) {
   carregarPainel();
 }
 
+function mostrarMesVazio(vazio) {
+  document.querySelector("#conteudo-mes").hidden = vazio;
+  document.querySelector("#mes-vazio").hidden = !vazio;
+}
+
 async function carregarPainel() {
   try {
     atualizarTitulo();
@@ -66,6 +71,16 @@ async function carregarPainel() {
     document.querySelector("#frase-saldo").textContent = formatarMoeda(
       resumo.saldo,
     );
+
+    const vazio = resumo.totalReceitas === 0 && resumo.totalDespesas === 0;
+    if (vazio) {
+      document.querySelector("#vazio-mes").textContent =
+        dataAtual.toLocaleDateString("pt-BR", { month: "long" });
+      mostrarMesVazio(true);
+      return;
+    }
+
+    mostrarMesVazio(false);
 
     const dicas = await buscarDicas(token, ano, mes);
     preencherGrupo("necessidades", dicas.necessidades);

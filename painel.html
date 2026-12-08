@@ -48,43 +48,55 @@
           </button>
         </div>
 
-        <h1 class="frase-resumo">
-          Em <spam id="frase-mes">-</spam>, você recebeu
-          <strong id="frase-receitas">—</strong>, gastou
-          <strong id="frase-despesas">—</strong> e guardou
-          <strong id="frase-saldo" class="cor-voce">—</strong>.
-        </h1>
+        <div id="conteudo-mes">
+          <h1 class="frase-resumo">
+            Em <span id="frase-mes">-</span>, você recebeu
+            <strong id="frase-receitas">—</strong>, gastou
+            <strong id="frase-despesas">—</strong> e guardou
+            <strong id="frase-saldo" class="cor-voce">—</strong>.
+          </h1>
 
-        <div class="barra">
-          <div class="barra-parte necessidades" id="barra-necessidades"></div>
-          <div class="barra-parte desejos" id="barra-desejos"></div>
-          <div class="barra-parte poupanca" id="barra-poupanca"></div>
+          <div class="barra">
+            <div class="barra-parte necessidades" id="barra-necessidades"></div>
+            <div class="barra-parte desejos" id="barra-desejos"></div>
+            <div class="barra-parte poupanca" id="barra-poupanca"></div>
+          </div>
+
+          <div class="grupos">
+            <div class="grupo">
+              <span class="grupo-nome">
+                <span class="bolinha necessidades"></span>Necessidades
+              </span>
+              <span class="grupo-percentual" id="pct-necessidades">—</span>
+              <span class="grupo-detalhe" id="detalhe-necessidades"></span>
+            </div>
+
+            <div class="grupo">
+              <span class="grupo-nome">
+                <span class="bolinha desejos"></span>Desejos
+              </span>
+              <span class="grupo-percentual" id="pct-desejos">—</span>
+              <span class="grupo-detalhe" id="detalhe-desejos"></span>
+            </div>
+
+            <div class="grupo">
+              <span class="grupo-nome">
+                <span class="bolinha poupanca"></span>Poupança
+              </span>
+              <span class="grupo-percentual" id="pct-poupanca">—</span>
+              <span class="grupo-detalhe" id="detalhe-poupanca"></span>
+            </div>
+          </div>
         </div>
 
-        <div class="grupos">
-          <div class="grupo">
-            <span class="grupo-nome">
-              <span class="bolinha necessidades"></span>Necessidades
-            </span>
-            <span class="grupo-percentual" id="pct-necessidades">—</span>
-            <span class="grupo-detalhe" id="detalhe-necessidades"></span>
-          </div>
-
-          <div class="grupo">
-            <span class="grupo-nome">
-              <span class="bolinha desejos"></span>Desejos
-            </span>
-            <span class="grupo-percentual" id="pct-desejos">—</span>
-            <span class="grupo-detalhe" id="detalhe-desejos"></span>
-          </div>
-
-          <div class="grupo">
-            <span class="grupo-nome">
-              <span class="bolinha poupanca"></span>Poupança
-            </span>
-            <span class="grupo-percentual" id="pct-poupanca">—</span>
-            <span class="grupo-detalhe" id="detalhe-poupanca"></span>
-          </div>
+        <div id="mes-vazio" class="mes-vazio" hidden>
+          <h2>Nenhum lançamento em <span id="vazio-mes"></span></h2>
+          <p>
+            Registre uma receita ou uma despesa e o resumo do mês aparece aqui.
+          </p>
+          <a href="lancamentos.html" class="botao-principal"
+            >Registrar lançamento</a
+          >
         </div>
 
         <p id="mensagem-erro"></p>

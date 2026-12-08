@@ -342,3 +342,46 @@ a {
   outline: 3px solid var(--voce);
   outline-offset: 2px;
 }
+
+[hidden] {
+  display: none !important;
+}
+
+.mes-vazio {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 32px;
+  border: 1.5px dashed var(--borda);
+  border-radius: 10px;
+  margin-top: 8px;
+}
+
+.mes-vazio h2 {
+  font-size: 28px;
+  margin: 0;
+}
+
+.mes-vazio p {
+  color: var(--texto-suave);
+  margin: 0;
+}
+
+.botao-principal {
+  margin-top: 8px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background-color: var(--marca);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.botao-principal:hover {
+  background-color: #22355a;
+}
+
+.botao-principal:focus-visible {
+  outline: 3px solid var(--voce);
+  outline-offset: 2px;
+}
