@@ -32,17 +32,20 @@ Tipografia: **Schibsted Grotesk**.
 - [x] Navegação entre meses: setas ‹ › trocam o mês exibido, abrindo no mês atual
 - [x] Mês sem lançamentos: em vez de valores zerados, mostra um aviso com o botão para registrar o primeiro lançamento
 - [ ] Publicação do site
-- [ ] Lançamentos
+- [x] Lançamentos: tabela com as transações do mês (data, descrição, categoria e valor), com navegação entre meses
+- [ ] Lançamentos: cadastrar e excluir transações
 - [ ] Categorias
 - [ ] Versão em Angular
 
 ## 🧩 Como funciona
 
-| Arquivo        | Papel                                                                                                                                 |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `js/api.js`    | Todas as chamadas à API (`fazerLogin`, `buscarResumo`, `buscarDicas`). Um 401 vira o erro `SESSAO_EXPIRADA`.                          |
-| `js/login.js`  | Envia o formulário, guarda o token e abre o Início.                                                                                   |
-| `js/painel.js` | Protege a página, controla o mês exibido (objeto `Date`), busca o resumo e as dicas desse mês e preenche a frase, a barra e os cards. |
+| Arquivo             | Papel                                                                                                                            |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `js/api.js`         | Todas as chamadas à API (`fazerLogin`, `buscarResumo`, `buscarDicas`, `buscarTransacoes`). Um 401 vira o erro `SESSAO_EXPIRADA`. |
+| `js/comum.js`       | Código usado por todas as páginas logadas: proteção pelo token, botão Sair, `formatarMoeda` e `formatarData`.                    |
+| `js/login.js`       | Envia o formulário, guarda o token e abre o Início.                                                                              |
+| `js/lancamentos.js` | Busca as transações do mês e monta as linhas da tabela com `textContent` (o texto do usuário nunca vira HTML).                   |
+| `js/painel.js`      | Controla o mês exibido (objeto `Date`), busca o resumo e as dicas desse mês e preenche a frase, a barra e os cards.              |
 
 ## ▶️ Como rodar
 
