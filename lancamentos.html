@@ -17,7 +17,7 @@
         <nav class="menu" aria-label="Principal">
           <a href="painel.html">Início</a>
           <a href="lancamentos.html" aria-current="page">Lançamentos</a>
-          <a href="#">Categorias</a>
+          <a href="categorias.html">Categorias</a>
         </nav>
 
         <button type="button" id="botao-sair" class="botao-secundario">
@@ -49,6 +49,57 @@
         </div>
 
         <h1 class="titulo-pagina">Lançamentos</h1>
+
+        <form id="form-lancamento" class="form-lancamento">
+          <div class="campo">
+            <label for="campo-tipo">Tipo</label>
+            <select id="campo-tipo" required>
+              <option value="DESPESA">Despesa</option>
+              <option value="RECEITA">Receita</option>
+            </select>
+          </div>
+
+          <div class="campo campo-largo">
+            <label for="campo-descricao">Descrição</label>
+            <input
+              id="campo-descricao"
+              type="text"
+              maxlength="255"
+              required
+              placeholder="Ex.: Mercado do mês"
+            />
+          </div>
+
+          <div class="campo">
+            <label for="campo-valor">Valor (R$)</label>
+            <input
+              id="campo-valor"
+              type="number"
+              min="0.01"
+              step="0.01"
+              required
+              placeholder="0,00"
+            />
+          </div>
+
+          <div class="campo">
+            <label for="campo-data">Data</label>
+            <input id="campo-data" type="date" required />
+          </div>
+
+          <div class="campo">
+            <label for="campo-categoria">Categoria</label>
+            <select id="campo-categoria" required>
+              <option value="">Carregando...</option>
+            </select>
+          </div>
+
+          <button type="submit" id="botao-adicionar" class="botao-principal">
+            Adicionar
+          </button>
+        </form>
+
+        <p id="mensagem-form" class="mensagem-form"></p>
 
         <div class="tabela-container">
           <table class="tabela">

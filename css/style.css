@@ -417,7 +417,6 @@ a {
 .tabela .coluna-valor {
   text-align: right;
   white-space: nowrap;
-  font-variant-numeric: tabular-nums;
 }
 
 .valor-receita {
@@ -428,4 +427,75 @@ a {
 .lista-vazia {
   color: var(--texto-suave);
   padding: 24px 0;
+}
+
+.form-lancamento {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px 16px;
+  align-items: end;
+  padding: 20px;
+  background-color: var(--fundo-suave);
+  border-radius: 10px;
+  margin-bottom: 8px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo-largo {
+  grid-column: span 2;
+}
+
+.campo label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.campo input,
+.campo select {
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background-color: #ffffff;
+  font-size: 16px;
+  font-family: inherit;
+  color: var(--marca);
+}
+
+.campo input:focus-visible,
+.campo select:focus-visible {
+  outline: 3px solid var(--voce);
+  outline-offset: 1px;
+}
+
+button.botao-principal {
+  height: 44px;
+  margin-top: 0;
+  border: none;
+  font-size: 16px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button.botao-principal:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.mensagem-form {
+  min-height: 24px;
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: var(--voce);
+}
+
+@media (max-width: 600px) {
+  .campo-largo {
+    grid-column: auto;
+  }
 }

@@ -17,5 +17,5 @@ function formatarMoeda(valor) {
 
 function formatarData(texto) {
   const partes = texto.split("-");
-  return `${partes[2]}/${partes[1]}}`;
+  return `${partes[2]}/${partes[1]}`;
 }

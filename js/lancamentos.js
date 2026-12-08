@@ -77,4 +77,79 @@ document.querySelector("#mes-seguinte").addEventListener("click", function () {
   mudarMes(1);
 });
 
+const formulario = document.querySelector("#form-lancamento");
+const botaoAdicionar = document.querySelector("#botao-adicionar");
+const mensagemForm = document.querySelector("#mensagem-form");
+
+function dataDeHoje() {
+  const agora = new Date();
+  const ano = agora.getFullYear();
+  const mes = String(agora.getMonth() + 1).padStart(2, "0");
+  const dia = String(agora.getDate()).padStart(2, "0");
+  return `${ano}-${mes}-${dia}`;
+}
+
+async function carregarCategorias() {
+  try {
+    const categorias = await buscarCategorias(token);
+    const select = document.querySelector("#campo-categoria");
+    select.innerHTML = '<option value="">Escolha...</option>';
+
+    categorias.forEach(function (categoria) {
+      const opcao = document.createElement("option");
+      opcao.value = categoria.id;
+      opcao.textContent = categoria.nome;
+      select.appendChild(opcao);
+    });
+  } catch (erro) {
+    if (erro.message === "SESSAO_EXPIRADA") {
+      localStorage.removeItem("token");
+      window.location.href = "index.html";
+    } else {
+      mensagemForm.textContent = erro.message;
+    }
+  }
+}
+
+formulario.addEventListener("submit", async function (evento) {
+  evento.preventDefault();
+
+  const transacao = {
+    descricao: document.querySelector("#campo-descricao").value,
+    valor: Number(document.querySelector("#campo-valor").value),
+    tipo: document.querySelector("#campo-tipo").value,
+    categoriaId: Number(document.querySelector("#campo-categoria").value),
+    data: document.querySelector("#campo-data").value,
+  };
+
+  botaoAdicionar.disabled = true;
+  botaoAdicionar.textContent = "Salvando...";
+  mensagemForm.textContent = "";
+
+  try {
+    await criarTransacao(token, transacao);
+
+    formulario.reset();
+    document.querySelector("#campo-data").value = dataDeHoje();
+    mensagemForm.textContent = "Lançamento adicionado.";
+
+    // mostra o mês da transação nova (ela pode ser de outro mês)
+    const partes = transacao.data.split("-");
+    dataAtual = new Date(Number(partes[0]), Number(partes[1]) - 1, 1);
+    carregarLancamentos();
+  } catch (erro) {
+    if (erro.message === "SESSAO_EXPIRADA") {
+      localStorage.removeItem("token");
+      window.location.href = "index.html";
+    } else {
+      mensagemForm.textContent = erro.message;
+    }
+  } finally {
+    botaoAdicionar.disabled = false;
+    botaoAdicionar.textContent = "Adicionar";
+  }
+});
+
+document.querySelector("#campo-data").value = dataDeHoje();
+carregarCategorias();
 carregarLancamentos();

@@ -72,3 +72,40 @@ async function buscarTransacoes(token, inicio, fim) {
   const dados = await resposta.json();
   return dados.content;
 }
+
+async function buscarCategorias(token) {
+  const resposta = await fetch(`${API_URL}/categorias`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+
+  if (resposta.status === 401) {
+    throw new Error("SESSAO_EXPIRADA");
+  }
+
+  if (!resposta.ok) {
+    throw new Error("Não foi possível carregar as categorias.");
+  }
+
+  return await resposta.json();
+}
+
+async function criarTransacao(token, transacao) {
+  const resposta = await fetch(`${API_URL}/transacoes`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(transacao),
+  });
+
+  if (resposta.status === 401) {
+    throw new Error("SESSAO_EXPIRADA");
+  }
+
+  if (!resposta.ok) {
+    throw new Error("Não foi possível salvar o lançamento. Confira os campos.");
+  }
+
+  return await resposta.json();
+}
