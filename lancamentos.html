@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FinEquilibra · Lançamentos</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="cabecalho">
+      <div class="cabecalho-conteudo">
+        <div class="marca">
+          <img src="img/logo.svg" alt="" width="34" height="34" />
+          <span>FinEquilibra</span>
+        </div>
+
+        <nav class="menu" aria-label="Principal">
+          <a href="painel.html">Início</a>
+          <a href="lancamentos.html" aria-current="page">Lançamentos</a>
+          <a href="#">Categorias</a>
+        </nav>
+
+        <button type="button" id="botao-sair" class="botao-secundario">
+          Sair
+        </button>
+      </div>
+    </header>
+
+    <main class="pagina">
+      <section class="lancamentos">
+        <div class="navegacao-mes">
+          <button
+            type="button"
+            id="mes-anterior"
+            class="botao-mes"
+            aria-label="Mês anterior"
+          >
+            ‹
+          </button>
+          <p class="mes" id="titulo-mes">—</p>
+          <button
+            type="button"
+            id="mes-seguinte"
+            class="botao-mes"
+            aria-label="Próximo mês"
+          >
+            ›
+          </button>
+        </div>
+
+        <h1 class="titulo-pagina">Lançamentos</h1>
+
+        <div class="tabela-container">
+          <table class="tabela">
+            <thead>
+              <tr>
+                <th scope="col">Data</th>
+                <th scope="col">Descrição</th>
+                <th scope="col">Categoria</th>
+                <th scope="col" class="coluna-valor">Valor</th>
+              </tr>
+            </thead>
+            <tbody id="lista-lancamentos"></tbody>
+          </table>
+        </div>
+
+        <p id="lista-vazia" class="lista-vazia" hidden>
+          Nenhum lançamento neste mês.
+        </p>
+        <p id="mensagem-erro"></p>
+      </section>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/comum.js"></script>
+    <script src="js/lancamentos.js"></script>
+  </body>
+</html>

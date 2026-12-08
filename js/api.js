@@ -23,7 +23,7 @@ async function buscarResumo(token, ano, mes) {
     },
   );
 
-    if (resposta.status === 401) {
+  if (resposta.status === 401) {
     throw new Error("SESSAO_EXPIRADA");
   }
 
@@ -51,4 +51,24 @@ async function buscarDicas(token, ano, mes) {
   }
 
   return await resposta.json();
+}
+
+async function buscarTransacoes(token, inicio, fim) {
+  const resposta = await fetch(
+    `${API_URL}/transacoes?inicio=${inicio}&fim=${fim}&size=100&sort=data,desc`,
+    {
+      headers: { Authorization: `Bearer ${token}` },
+    },
+  );
+
+  if (!resposta.status === 401) {
+    throw new Error("SESSAO_EXPIRADA");
+  }
+
+  if (!resposta.ok) {
+    throw new Error("Não foi possível carregar os lançamentos.");
+  }
+
+  const dados = await resposta.json();
+  return dados.content;
 }

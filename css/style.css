@@ -385,3 +385,47 @@ a {
   outline: 3px solid var(--voce);
   outline-offset: 2px;
 }
+
+.titulo-pagina {
+  font-size: 32px;
+  margin: 0 0 24px;
+}
+
+.tabela-container {
+  overflow-x: auto;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabela th {
+  text-align: left;
+  font-size: 14px;
+  color: var(--texto-suave);
+  font-weight: 600;
+  padding: 10px 12px;
+  border-bottom: 2px solid var(--marca);
+}
+
+.tabela td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #e6e9ee;
+}
+
+.tabela .coluna-valor {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.valor-receita {
+  color: var(--voce);
+  font-weight: 700;
+}
+
+.lista-vazia {
+  color: var(--texto-suave);
+  padding: 24px 0;
+}
