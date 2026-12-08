@@ -30,6 +30,7 @@ Tipografia: **Schibsted Grotesk**.
 - [x] Início: resumo do mês (receitas, despesas e saldo) e regra 50/30/20 com barra animada e cards por grupo
 - [x] Sessão vencida: se a API responde 401, o token é apagado e o usuário volta para o login
 - [x] Navegação entre meses: setas ‹ › trocam o mês exibido, abrindo no mês atual
+- [x] Mês sem lançamentos: em vez de valores zerados, mostra um aviso com o botão para registrar o primeiro lançamento
 - [ ] Publicação do site
 - [ ] Lançamentos
 - [ ] Categorias
