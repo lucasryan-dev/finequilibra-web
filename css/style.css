@@ -308,3 +308,37 @@ a {
     grid-template-columns: 1fr;
   }
 }
+
+.navegacao-mes {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.navegacao-mes .mes {
+  margin: 0;
+  min-width: 170px;
+  text-align: center;
+}
+
+.botao-mes {
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid var(--borda);
+  border-radius: 10px;
+  background-color: transparent;
+  color: var(--marca);
+  font-size: 22px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.botao-mes:hover {
+  border-color: var(--marca);
+}
+
+.botao-mes:focus-visible {
+  outline: 3px solid var(--voce);
+  outline-offset: 2px;
+}

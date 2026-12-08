@@ -11,6 +11,10 @@ botaoSair.addEventListener("click", function () {
   window.location.href = "index.html";
 });
 
+const hoje = new Date();
+let dataAtual = new Date(hoje.getFullYear(), hoje.getMonth(), 1);
+
+// ===== Funções de apoio =====
 function formatarMoeda(valor) {
   return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
@@ -23,9 +27,36 @@ function preencherGrupo(nome, grupo) {
   document.querySelector(`#barra-${nome}`).style.width = grupo.percentual + "%";
 }
 
+function atualizarTitulo() {
+  const mesAno = dataAtual.toLocaleDateString("pt-BR", {
+    month: "long",
+    year: "numeric",
+  });
+
+  document.querySelector("#titulo-mes").textContent =
+    mesAno[0].toUpperCase() + mesAno.slice(1);
+
+  document.querySelector("#frase-mes").textContent =
+    dataAtual.toLocaleDateString("pt-BR", { month: "long" });
+}
+
+function mudarMes(quantidade) {
+  dataAtual = new Date(
+    dataAtual.getFullYear(),
+    dataAtual.getMonth() + quantidade,
+    1,
+  );
+  carregarPainel();
+}
+
 async function carregarPainel() {
   try {
-    const resumo = await buscarResumo(token, 2026, 11);
+    atualizarTitulo();
+
+    const ano = dataAtual.getFullYear();
+    const mes = dataAtual.getMonth() + 1; // getMonth começa em 0
+
+    const resumo = await buscarResumo(token, ano, mes);
     document.querySelector("#frase-receitas").textContent = formatarMoeda(
       resumo.totalReceitas,
     );
@@ -36,7 +67,7 @@ async function carregarPainel() {
       resumo.saldo,
     );
 
-    const dicas = await buscarDicas(token, 2026, 11);
+    const dicas = await buscarDicas(token, ano, mes);
     preencherGrupo("necessidades", dicas.necessidades);
     preencherGrupo("desejos", dicas.desejos);
     preencherGrupo("poupanca", dicas.poupanca);
@@ -49,5 +80,13 @@ async function carregarPainel() {
     }
   }
 }
+
+document.querySelector("#mes-anterior").addEventListener("click", function () {
+  mudarMes(-1);
+});
+
+document.querySelector("#mes-seguinte").addEventListener("click", function () {
+  mudarMes(1);
+});
 
 carregarPainel();
