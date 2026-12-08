@@ -1,23 +1,5 @@
-const token = localStorage.getItem("token");
-
-if (!token) {
-  window.location.href = "index.html";
-}
-
-const botaoSair = document.querySelector("#botao-sair");
-
-botaoSair.addEventListener("click", function () {
-  localStorage.removeItem("token");
-  window.location.href = "index.html";
-});
-
 const hoje = new Date();
 let dataAtual = new Date(hoje.getFullYear(), hoje.getMonth(), 1);
-
-// ===== Funções de apoio =====
-function formatarMoeda(valor) {
-  return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-}
 
 function preencherGrupo(nome, grupo) {
   document.querySelector(`#pct-${nome}`).textContent =
