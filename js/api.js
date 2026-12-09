@@ -124,3 +124,26 @@ async function excluirTransacao(token, id) {
     throw new Error("Não foi possível excluir o lançamento.");
   }
 }
+
+async function criarConta(nome, email, senha) {
+  const resposta = await fetch(`${API_URL}/auth/registro`, {
+    method: "POST",
+    headers: { "content-Type": "application/json" },
+    body: JSON.stringify({ nome: nome, email: email, senha: senha }),
+  });
+
+  if (!resposta.ok) {
+    let mensagem = "Não foi possível criar a conta. Tente de novo.";
+
+    try {
+      const erro = await resposta.json();
+      if (erro.campos) {
+        mensagem = Object.values(erro.campos).join(" ");
+      } else if (erro.mensagem) {
+        mensagem = erro.mensagem;
+      }
+    } catch {}
+
+    throw new Error(mensagem);
+  }
+}
