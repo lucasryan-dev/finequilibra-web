@@ -31,6 +31,7 @@ Tipografia: **Schibsted Grotesk**.
 
 - [x] Tela de login (layout e estilo)
 - [x] Login funcionando com a API, com o token guardado no `localStorage`
+- [x] Cadastro: criar conta com confirmação de senha, mensagens de erro vindas da API e entrada automática no painel
 - [x] Botão de login com retorno visual: estados de hover, clique e foco pelo teclado, e "Entrando..." enquanto a API responde
 - [x] Início: página protegida (sem token, volta para o login), cabeçalho e botão Sair
 - [x] Início: resumo do mês (receitas, despesas e saldo) e regra 50/30/20 com barra animada e cards por grupo
@@ -42,13 +43,15 @@ Tipografia: **Schibsted Grotesk**.
 - [x] Lançamentos: botão para excluir cada transação, com confirmação antes de apagar
 - [x] Publicação do site no GitHub Pages
 - [ ] Categorias
+- [ ] Recuperação de senha por e-mail (precisa de endpoints novos na API)
 - [ ] Versão em Angular
 
 ## 🧩 Como funciona
 
 | Arquivo             | Papel                                                                                                                                                                                                                 |
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `js/api.js`         | Todas as chamadas à API (`fazerLogin`, `buscarResumo`, `buscarDicas`, `buscarTransacoes`, `buscarCategorias`, `criarTransacao`, `excluirTransacao`). Um 401 vira o erro `SESSAO_EXPIRADA`.                            |
+| `js/api.js`         | Todas as chamadas à API (`fazerLogin`, `criarConta`, `buscarResumo`, `buscarDicas`, `buscarTransacoes`, `buscarCategorias`, `criarTransacao`, `excluirTransacao`). Um 401 vira o erro `SESSAO_EXPIRADA`.              |
+| `js/cadastro.js`    | Confere se as senhas são iguais, cria a conta e já faz o login.                                                                                                                                                       |
 | `js/comum.js`       | Código usado por todas as páginas logadas: proteção pelo token, botão Sair, `formatarMoeda` e `formatarData`.                                                                                                         |
 | `js/login.js`       | Envia o formulário, guarda o token e abre o Início.                                                                                                                                                                   |
 | `js/lancamentos.js` | Busca as transações do mês e monta as linhas da tabela com `textContent` (o texto do usuário nunca vira HTML). Também carrega as categorias no formulário e envia novos lançamentos com `POST` e exclui com `DELETE`. |
