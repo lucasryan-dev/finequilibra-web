@@ -34,19 +34,19 @@ Tipografia: **Schibsted Grotesk**.
 - [ ] Publicação do site
 - [x] Lançamentos: tabela com as transações do mês (data, descrição, categoria e valor), com navegação entre meses
 - [x] Lançamentos: formulário para cadastrar receitas e despesas, com categorias vindas da API e validação no navegador
-- [ ] Lançamentos: excluir transações
+- [x] Lançamentos: botão para excluir cada transação, com confirmação antes de apagar
 - [ ] Categorias
 - [ ] Versão em Angular
 
 ## 🧩 Como funciona
 
-| Arquivo             | Papel                                                                                                                                                                                           |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `js/api.js`         | Todas as chamadas à API (`fazerLogin`, `buscarResumo`, `buscarDicas`, `buscarTransacoes`, `buscarCategorias`, `criarTransacao`). Um 401 vira o erro `SESSAO_EXPIRADA`.                          |
-| `js/comum.js`       | Código usado por todas as páginas logadas: proteção pelo token, botão Sair, `formatarMoeda` e `formatarData`.                                                                                   |
-| `js/login.js`       | Envia o formulário, guarda o token e abre o Início.                                                                                                                                             |
-| `js/lancamentos.js` | Busca as transações do mês e monta as linhas da tabela com `textContent` (o texto do usuário nunca vira HTML). Também carrega as categorias no formulário e envia novos lançamentos com `POST`. |
-| `js/painel.js`      | Controla o mês exibido (objeto `Date`), busca o resumo e as dicas desse mês e preenche a frase, a barra e os cards.                                                                             |
+| Arquivo             | Papel                                                                                                                                                                                                                 |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `js/api.js`         | Todas as chamadas à API (`fazerLogin`, `buscarResumo`, `buscarDicas`, `buscarTransacoes`, `buscarCategorias`, `criarTransacao`, `excluirTransacao`). Um 401 vira o erro `SESSAO_EXPIRADA`.                            |
+| `js/comum.js`       | Código usado por todas as páginas logadas: proteção pelo token, botão Sair, `formatarMoeda` e `formatarData`.                                                                                                         |
+| `js/login.js`       | Envia o formulário, guarda o token e abre o Início.                                                                                                                                                                   |
+| `js/lancamentos.js` | Busca as transações do mês e monta as linhas da tabela com `textContent` (o texto do usuário nunca vira HTML). Também carrega as categorias no formulário e envia novos lançamentos com `POST` e exclui com `DELETE`. |
+| `js/painel.js`      | Controla o mês exibido (objeto `Date`), busca o resumo e as dicas desse mês e preenche a frase, a barra e os cards.                                                                                                   |
 
 ## ▶️ Como rodar
 
