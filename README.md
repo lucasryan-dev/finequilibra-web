@@ -4,6 +4,12 @@ Front-end do **FinEquilibra**, um app de finanças pessoais que organiza receita
 
 Feito em **HTML, CSS e JavaScript puro**, consumindo a API REST do projeto. Depois desta versão, o front será refeito em Angular.
 
+## 🌐 Site no ar
+
+**https://lucasryan-dev.github.io/finequilibra-web/**
+
+Publicado no **GitHub Pages**. A API libera essa origem pela variável de ambiente `CORS_ORIGENS` no Render.
+
 ## 🔗 Projeto relacionado
 
 - **API (Java + Spring Boot):** [controle-financeiro-api](https://github.com/lucasryan-dev/controle-financeiro-api)
@@ -31,10 +37,10 @@ Tipografia: **Schibsted Grotesk**.
 - [x] Sessão vencida: se a API responde 401, o token é apagado e o usuário volta para o login
 - [x] Navegação entre meses: setas ‹ › trocam o mês exibido, abrindo no mês atual
 - [x] Mês sem lançamentos: em vez de valores zerados, mostra um aviso com o botão para registrar o primeiro lançamento
-- [ ] Publicação do site
 - [x] Lançamentos: tabela com as transações do mês (data, descrição, categoria e valor), com navegação entre meses
 - [x] Lançamentos: formulário para cadastrar receitas e despesas, com categorias vindas da API e validação no navegador
 - [x] Lançamentos: botão para excluir cada transação, com confirmação antes de apagar
+- [x] Publicação do site no GitHub Pages
 - [ ] Categorias
 - [ ] Versão em Angular
 
