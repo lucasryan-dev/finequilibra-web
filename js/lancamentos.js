@@ -19,7 +19,6 @@ function mudarMes(quantidade) {
   carregarLancamentos();
 }
 
-// ===== Tabela =====
 function mostrarLancamentos(lista) {
   const corpo = document.querySelector("#lista-lancamentos");
   corpo.innerHTML = "";
@@ -29,7 +28,7 @@ function mostrarLancamentos(lista) {
   lista.forEach(function (transacao) {
     const linha = document.createElement("tr");
     linha.innerHTML =
-      "<td></td><td></td><td></td><td class='coluna-valor'></td>";
+      "<td></td><td></td><td></td><td class='coluna-valor'></td><td class='coluna-acoes'></td>";
     const celulas = linha.querySelectorAll("td");
 
     celulas[0].textContent = formatarData(transacao.data);
@@ -41,6 +40,17 @@ function mostrarLancamentos(lista) {
     if (transacao.tipo === "RECEITA") {
       celulas[3].classList.add("valor-receita");
     }
+
+    const botaoExcluir = document.createElement("button");
+    botaoExcluir.type = "button";
+    botaoExcluir.className = "botao-excluir";
+    botaoExcluir.textContent = "Excluir";
+    botaoExcluir.setAttribute("aria-label", `Excluir ${transacao.descricao}`);
+    botaoExcluir.addEventListener("click", async function () {
+      excluir(transacao);
+    });
+
+    celulas[4].appendChild(botaoExcluir);
 
     corpo.appendChild(linha);
   });
@@ -69,13 +79,6 @@ async function carregarLancamentos() {
     }
   }
 }
-
-document.querySelector("#mes-anterior").addEventListener("click", function () {
-  mudarMes(-1);
-});
-document.querySelector("#mes-seguinte").addEventListener("click", function () {
-  mudarMes(1);
-});
 
 const formulario = document.querySelector("#form-lancamento");
 const botaoAdicionar = document.querySelector("#botao-adicionar");
@@ -133,7 +136,6 @@ formulario.addEventListener("submit", async function (evento) {
     document.querySelector("#campo-data").value = dataDeHoje();
     mensagemForm.textContent = "Lançamento adicionado.";
 
-    // mostra o mês da transação nova (ela pode ser de outro mês)
     const partes = transacao.data.split("-");
     dataAtual = new Date(Number(partes[0]), Number(partes[1]) - 1, 1);
     carregarLancamentos();
@@ -148,6 +150,33 @@ formulario.addEventListener("submit", async function (evento) {
     botaoAdicionar.disabled = false;
     botaoAdicionar.textContent = "Adicionar";
   }
+});
+
+async function excluir(transacao) {
+  const confirmou = confirm(`Excluir "${transacao.descricao}"?`);
+  if (!confirmou) {
+    return;
+  }
+
+  try {
+    await excluirTransacao(token, transacao.id);
+    mensagemForm.textContent = "Lançamento excluído.";
+    carregarLancamentos();
+  } catch (erro) {
+    if (erro.message === "SESSAO_EXPIRADA") {
+      localStorage.removeItem("token");
+      window.location.href = "index.html";
+    } else {
+      mensagemForm.textContent = erro.message;
+    }
+  }
+}
+
+document.querySelector("#mes-anterior").addEventListener("click", function () {
+  mudarMes(-1);
+});
+document.querySelector("#mes-seguinte").addEventListener("click", function () {
+  mudarMes(1);
 });
 
 document.querySelector("#campo-data").value = dataDeHoje();

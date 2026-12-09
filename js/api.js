@@ -109,3 +109,18 @@ async function criarTransacao(token, transacao) {
 
   return await resposta.json();
 }
+
+async function excluirTransacao(token, id) {
+  const resposta = await fetch(`${API_URL}/transacoes/${id}`, {
+    method: "DELETE",
+    headers: { Authorization: `Bearer ${token}` },
+  });
+
+  if (resposta.status === 401) {
+    throw new Error("SESSAO_EXPIRADA");
+  }
+
+  if (!resposta.ok) {
+    throw new Error("Não foi possível excluir o lançamento.");
+  }
+}

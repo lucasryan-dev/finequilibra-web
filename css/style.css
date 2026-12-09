@@ -499,3 +499,31 @@ button.botao-principal:disabled {
     grid-column: auto;
   }
 }
+
+/* ===== Excluir ===== */
+.tabela .coluna-acoes {
+  text-align: right;
+  width: 1%;
+  white-space: nowrap;
+}
+
+.botao-excluir {
+  padding: 6px 12px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background-color: transparent;
+  color: var(--texto-suave);
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.botao-excluir:hover {
+  border-color: var(--marca);
+  color: var(--marca);
+}
+
+.botao-excluir:focus-visible {
+  outline: 3px solid var(--voce);
+  outline-offset: 2px;
+}
