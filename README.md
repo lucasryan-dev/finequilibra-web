@@ -42,7 +42,8 @@ Tipografia: **Schibsted Grotesk**.
 - [x] Lançamentos: formulário para cadastrar receitas e despesas, com categorias vindas da API e validação no navegador
 - [x] Lançamentos: botão para excluir cada transação, com confirmação antes de apagar
 - [x] Publicação do site no GitHub Pages
-- [ ] Categorias
+- [x] Categorias: as categorias do usuário separadas em colunas por grupo (necessidade, desejo e renda)
+- [ ] Categorias: criar e excluir
 - [ ] Recuperação de senha por e-mail (precisa de endpoints novos na API)
 - [ ] Versão em Angular
 
@@ -52,6 +53,7 @@ Tipografia: **Schibsted Grotesk**.
 | ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `js/api.js`         | Todas as chamadas à API (`fazerLogin`, `criarConta`, `buscarResumo`, `buscarDicas`, `buscarTransacoes`, `buscarCategorias`, `criarTransacao`, `excluirTransacao`). Um 401 vira o erro `SESSAO_EXPIRADA`.              |
 | `js/cadastro.js`    | Confere se as senhas são iguais, cria a conta e já faz o login.                                                                                                                                                       |
+| `js/categorias.js`  | Busca as categorias e coloca cada uma na coluna do seu grupo.                                                                                                                                                         |
 | `js/comum.js`       | Código usado por todas as páginas logadas: proteção pelo token, botão Sair, `formatarMoeda` e `formatarData`.                                                                                                         |
 | `js/login.js`       | Envia o formulário, guarda o token e abre o Início.                                                                                                                                                                   |
 | `js/lancamentos.js` | Busca as transações do mês e monta as linhas da tabela com `textContent` (o texto do usuário nunca vira HTML). Também carrega as categorias no formulário e envia novos lançamentos com `POST` e exclui com `DELETE`. |
