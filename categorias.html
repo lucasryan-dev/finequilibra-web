@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FinEquilibra · Categorias</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="cabecalho">
+      <div class="cabecalho-conteudo">
+        <div class="marca">
+          <img src="img/logo.svg" alt="" width="34" height="34" />
+          <span>FinEquilibra</span>
+        </div>
+
+        <nav class="menu" aria-label="Principal">
+          <a href="painel.html">Início</a>
+          <a href="lancamentos.html">Lançamentos</a>
+          <a href="categorias.html" aria-current="page">Categorias</a>
+        </nav>
+
+        <button type="button" id="botao-sair" class="botao-secundario">
+          Sair
+        </button>
+      </div>
+    </header>
+
+    <main class="pagina">
+      <h1 class="titulo-pagina">Categorias</h1>
+
+      <form id="form-categoria" class="form-lancamento">
+        <div class="campo campo-largo">
+          <label for="campo-nome">Nome</label>
+          <input
+            id="campo-nome"
+            type="text"
+            maxlength="50"
+            required
+            placeholder="Ex.: Transporte"
+          />
+        </div>
+
+        <div class="campo">
+          <label for="campo-grupo">Grupo</label>
+          <select id="campo-grupo" required>
+            <option value="NECESSIDADE">Necessidade</option>
+            <option value="DESEJO">Desejo</option>
+            <option value="RENDA">Renda</option>
+          </select>
+        </div>
+
+        <button type="submit" id="botao-adicionar" class="botao-principal">
+          Adicionar
+        </button>
+      </form>
+
+      <p id="mensagem-form" class="mensagem-form"></p>
+
+      <div class="colunas-categorias">
+        <section class="coluna-categoria">
+          <h2><span class="bolinha necessidades"></span>Necessidades</h2>
+          <p class="coluna-descricao">Contas essenciais. Até 50% da renda.</p>
+          <ul id="lista-NECESSIDADE" class="lista-categorias"></ul>
+        </section>
+
+        <section class="coluna-categoria">
+          <h2><span class="bolinha desejos"></span>Desejos</h2>
+          <p class="coluna-descricao">Lazer e vontades. Até 30% da renda.</p>
+          <ul id="lista-DESEJO" class="lista-categorias"></ul>
+        </section>
+
+        <section class="coluna-categoria">
+          <h2><span class="bolinha renda"></span>Renda</h2>
+          <p class="coluna-descricao">De onde vem o dinheiro do mês.</p>
+          <ul id="lista-RENDA" class="lista-categorias"></ul>
+        </section>
+      </div>
+
+      <p id="mensagem-erro"></p>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/comum.js"></script>
+    <script src="js/categorias.js"></script>
+  </body>
+</html>

@@ -527,3 +527,51 @@ button.botao-principal:disabled {
   outline: 3px solid var(--voce);
   outline-offset: 2px;
 }
+
+/* ===== Página Categorias ===== */
+.colunas-categorias {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 8px;
+}
+
+.coluna-categoria h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  margin: 0 0 4px;
+}
+
+.coluna-descricao {
+  color: var(--texto-suave);
+  font-size: 14px;
+  margin: 0 0 12px;
+}
+
+.lista-categorias {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 2px solid var(--marca);
+}
+
+.lista-categorias li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e6e9ee;
+}
+
+.renda {
+  background-color: var(--texto-suave);
+}
+
+@media (max-width: 760px) {
+  .colunas-categorias {
+    grid-template-columns: 1fr;
+  }
+}
