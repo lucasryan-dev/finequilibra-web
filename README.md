@@ -19,11 +19,11 @@ Publicado no **GitHub Pages**. A API libera essa origem pela variável de ambien
 
 O logo é um **F** com um sinal de igual em que as duas barras representam duas pessoas se encontrando: quem procura ajuda e o profissional. As cores seguem essa ideia em toda a interface:
 
-| Cor                    | Variável         | Significado                    |
-| ---------------------- | ---------------- | ------------------------------ |
-| Azul-marinho `#13213A` | `--marca`        | a marca, os botões e os textos |
-| Azul `#2F55C9`         | `--voce`         | tudo o que é do usuário        |
-| Laranja `#B4520F`      | `--profissional` | tudo o que é do profissional   |
+| Cor | Variável | Significado |
+|---|---|---|
+| Azul-marinho `#13213A` | `--marca` | a marca, os botões e os textos |
+| Azul `#2F55C9` | `--voce` | tudo o que é do usuário |
+| Laranja `#B4520F` | `--profissional` | tudo o que é do profissional |
 
 Tipografia: **Schibsted Grotesk**.
 
@@ -43,21 +43,23 @@ Tipografia: **Schibsted Grotesk**.
 - [x] Lançamentos: botão para excluir cada transação, com confirmação antes de apagar
 - [x] Publicação do site no GitHub Pages
 - [x] Categorias: as categorias do usuário separadas em colunas por grupo (necessidade, desejo e renda)
-- [ ] Categorias: criar e excluir
+- [x] Categorias: criar e excluir, mostrando a mensagem da API quando o nome se repete ou a categoria está em uso
+- [x] Janela de confirmação própria (`<dialog>`) antes de excluir lançamentos e categorias
+- [x] Logo do FinEquilibra na aba do navegador
 - [ ] Recuperação de senha por e-mail (precisa de endpoints novos na API)
 - [ ] Versão em Angular
 
 ## 🧩 Como funciona
 
-| Arquivo             | Papel                                                                                                                                                                                                                 |
-| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `js/api.js`         | Todas as chamadas à API (`fazerLogin`, `criarConta`, `buscarResumo`, `buscarDicas`, `buscarTransacoes`, `buscarCategorias`, `criarTransacao`, `excluirTransacao`). Um 401 vira o erro `SESSAO_EXPIRADA`.              |
-| `js/cadastro.js`    | Confere se as senhas são iguais, cria a conta e já faz o login.                                                                                                                                                       |
-| `js/categorias.js`  | Busca as categorias e coloca cada uma na coluna do seu grupo.                                                                                                                                                         |
-| `js/comum.js`       | Código usado por todas as páginas logadas: proteção pelo token, botão Sair, `formatarMoeda` e `formatarData`.                                                                                                         |
-| `js/login.js`       | Envia o formulário, guarda o token e abre o Início.                                                                                                                                                                   |
+| Arquivo | Papel |
+|---|---|
+| `js/api.js` | Todas as chamadas à API (`fazerLogin`, `criarConta`, `buscarResumo`, `buscarDicas`, `buscarTransacoes`, `buscarCategorias`, `criarTransacao`, `excluirTransacao`, `criarCategoria`, `excluirCategoria`). Um 401 vira o erro `SESSAO_EXPIRADA`. |
+| `js/cadastro.js` | Confere se as senhas são iguais, cria a conta e já faz o login. |
+| `js/categorias.js` | Busca as categorias e coloca cada uma na coluna do seu grupo. Também cria e exclui categorias. |
+| `js/comum.js` | Código usado por todas as páginas logadas: proteção pelo token, botão Sair, `formatarMoeda`, `formatarData` e `confirmar`, que abre a janela de confirmação e devolve uma `Promise` com a resposta. |
+| `js/login.js` | Envia o formulário, guarda o token e abre o Início. |
 | `js/lancamentos.js` | Busca as transações do mês e monta as linhas da tabela com `textContent` (o texto do usuário nunca vira HTML). Também carrega as categorias no formulário e envia novos lançamentos com `POST` e exclui com `DELETE`. |
-| `js/painel.js`      | Controla o mês exibido (objeto `Date`), busca o resumo e as dicas desse mês e preenche a frase, a barra e os cards.                                                                                                   |
+| `js/painel.js` | Controla o mês exibido (objeto `Date`), busca o resumo e as dicas desse mês e preenche a frase, a barra e os cards. |
 
 ## ▶️ Como rodar
 
