@@ -147,3 +147,68 @@ async function criarConta(nome, email, senha) {
     throw new Error(mensagem);
   }
 }
+
+async function criarCategoria(token, categoria){
+  const resposta = await fetch(`${API_URL}/categorias`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`, 
+    },
+
+    body: JSON.stringify(categoria),
+  });
+
+  if (resposta.status === 401) {
+    throw new Error("SESSAO_EXPIRADA");
+    
+  }
+
+  if (!resposta.ok) {
+  let mensagem = "Não foi possível criar a categoria.";
+
+    try {
+      const erro = await resposta.json();
+      if (erro.campos) {
+        mensagem = Object.values(erro.campos).join(" ");
+      } else if (erro.mensagem) {
+        mensagem = erro.mensagem;
+      }
+    } catch {
+    
+    }
+
+    throw new Error(mensagem);
+  }
+
+  return await resposta.json();
+
+}
+
+async function excluirCategoria(token, id) {
+  const resposta = await fetch(`${API_URL}/categorias/${id}`, {
+    method: "DELETE",
+    headers: { Authorization: `Bearer ${token}` },
+  });
+
+  if (resposta.status === 401) {
+    throw new Error("SESSAO_EXPIRADA");
+  }
+
+  if (!resposta.ok) {
+    let mensagem = "Não foi possível excluir a categoria.";
+
+    try {
+      const erro = await resposta.json();
+      if (erro.mensagem) {
+        mensagem = erro.mensagem;
+      }
+    } catch {
+     
+    }
+
+    throw new Error(mensagem);
+  }
+
+
+}
