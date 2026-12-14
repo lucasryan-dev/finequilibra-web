@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>FinEquilibra · Lançamentos</title>
+    <link rel="icon" href="img/logo.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
@@ -20,32 +21,16 @@
           <a href="categorias.html">Categorias</a>
         </nav>
 
-        <button type="button" id="botao-sair" class="botao-secundario">
-          Sair
-        </button>
+        <button type="button" id="botao-sair" class="botao-secundario">Sair</button>
       </div>
     </header>
 
     <main class="pagina">
       <section class="lancamentos">
         <div class="navegacao-mes">
-          <button
-            type="button"
-            id="mes-anterior"
-            class="botao-mes"
-            aria-label="Mês anterior"
-          >
-            ‹
-          </button>
+          <button type="button" id="mes-anterior" class="botao-mes" aria-label="Mês anterior">‹</button>
           <p class="mes" id="titulo-mes">—</p>
-          <button
-            type="button"
-            id="mes-seguinte"
-            class="botao-mes"
-            aria-label="Próximo mês"
-          >
-            ›
-          </button>
+          <button type="button" id="mes-seguinte" class="botao-mes" aria-label="Próximo mês">›</button>
         </div>
 
         <h1 class="titulo-pagina">Lançamentos</h1>
@@ -61,25 +46,12 @@
 
           <div class="campo campo-largo">
             <label for="campo-descricao">Descrição</label>
-            <input
-              id="campo-descricao"
-              type="text"
-              maxlength="255"
-              required
-              placeholder="Ex.: Mercado do mês"
-            />
+            <input id="campo-descricao" type="text" maxlength="255" required placeholder="Ex.: Mercado do mês" />
           </div>
 
           <div class="campo">
             <label for="campo-valor">Valor (R$)</label>
-            <input
-              id="campo-valor"
-              type="number"
-              min="0.01"
-              step="0.01"
-              required
-              placeholder="0,00"
-            />
+            <input id="campo-valor" type="number" min="0.01" step="0.01" required placeholder="0,00" />
           </div>
 
           <div class="campo">
@@ -94,9 +66,7 @@
             </select>
           </div>
 
-          <button type="submit" id="botao-adicionar" class="botao-principal">
-            Adicionar
-          </button>
+          <button type="submit" id="botao-adicionar" class="botao-principal">Adicionar</button>
         </form>
 
         <p id="mensagem-form" class="mensagem-form"></p>
@@ -116,12 +86,21 @@
           </table>
         </div>
 
-        <p id="lista-vazia" class="lista-vazia" hidden>
-          Nenhum lançamento neste mês.
-        </p>
+        <p id="lista-vazia" class="lista-vazia" hidden>Nenhum lançamento neste mês.</p>
         <p id="mensagem-erro"></p>
       </section>
     </main>
+
+    <dialog id="dialogo-confirmar" class="dialogo" aria-labelledby="dialogo-titulo">
+      <form method="dialog">
+        <h2 id="dialogo-titulo">Confirmar</h2>
+        <p id="dialogo-texto"></p>
+        <div class="dialogo-botoes">
+          <button value="cancelar" class="botao-secundario" autofocus>Cancelar</button>
+          <button value="confirmar" class="botao-perigo">Excluir</button>
+        </div>
+      </form>
+    </dialog>
 
     <script src="js/api.js"></script>
     <script src="js/comum.js"></script>

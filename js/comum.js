@@ -19,3 +19,22 @@ function formatarData(texto) {
   const partes = texto.split("-");
   return `${partes[2]}/${partes[1]}`;
 }
+
+function confirmar(titulo, texto) {
+  const dialogo = document.querySelector("#dialogo-confirmar");
+  document.querySelector("#dialogo-titulo").textContent = titulo;
+  document.querySelector("#dialogo-texto").textContent = texto;
+
+  dialogo.returnValue = "";
+  dialogo.showModal();
+
+  return new Promise(function (resolve) {
+    dialogo.addEventListener(
+      "close",
+      function () {
+        resolve(dialogo.returnValue === "confirmar");
+      },
+      { once: true },
+    );
+  });
+}

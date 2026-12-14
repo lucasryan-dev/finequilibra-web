@@ -575,3 +575,55 @@ button.botao-principal:disabled {
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== Janela de confirmação ===== */
+.dialogo {
+  width: calc(100% - 32px);
+  max-width: 420px;
+  padding: 28px;
+  border: none;
+  border-radius: 12px;
+  color: var(--marca);
+}
+
+.dialogo::backdrop {
+  background-color: rgba(19, 33, 58, 0.45);
+}
+
+.dialogo h2 {
+  font-size: 22px;
+  margin: 0 0 8px;
+}
+
+.dialogo p {
+  color: var(--texto-suave);
+  margin: 0;
+}
+
+.dialogo-botoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.botao-perigo {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  background-color: #b42318;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.botao-perigo:hover {
+  background-color: #912018;
+}
+
+.dialogo button:focus-visible {
+  outline: 3px solid var(--voce);
+  outline-offset: 2px;
+}

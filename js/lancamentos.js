@@ -46,10 +46,9 @@ function mostrarLancamentos(lista) {
     botaoExcluir.className = "botao-excluir";
     botaoExcluir.textContent = "Excluir";
     botaoExcluir.setAttribute("aria-label", `Excluir ${transacao.descricao}`);
-    botaoExcluir.addEventListener("click", async function () {
+    botaoExcluir.addEventListener("click", function () {
       excluir(transacao);
     });
-
     celulas[4].appendChild(botaoExcluir);
 
     corpo.appendChild(linha);
@@ -61,7 +60,7 @@ async function carregarLancamentos() {
     atualizarTitulo();
 
     const ano = dataAtual.getFullYear();
-    const mes = dataAtual.getMonth() + 1; // 1 a 12
+    const mes = dataAtual.getMonth() + 1;
     const mesTexto = String(mes).padStart(2, "0");
     const ultimoDia = new Date(ano, mes, 0).getDate();
 
@@ -153,7 +152,10 @@ formulario.addEventListener("submit", async function (evento) {
 });
 
 async function excluir(transacao) {
-  const confirmou = confirm(`Excluir "${transacao.descricao}"?`);
+  const confirmou = await confirmar(
+    "Excluir lançamento?",
+    `"${transacao.descricao}" será apagado e sairá do resumo do mês.`,
+  );
   if (!confirmou) {
     return;
   }
