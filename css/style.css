@@ -665,3 +665,26 @@ button.botao-principal:disabled {
 .secao-perfil .mensagem-form {
   margin: 12px 0 0;
 }
+
+/* ===== Descrição do perfil ===== */
+.campo textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: inherit;
+  color: var(--marca);
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.campo textarea:focus-visible {
+  outline: 3px solid var(--voce);
+  outline-offset: 1px;
+}
+
+.contador {
+  align-self: flex-end;
+  font-size: 13px;
+  color: var(--texto-suave);
+}

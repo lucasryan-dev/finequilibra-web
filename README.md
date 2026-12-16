@@ -47,7 +47,8 @@ Tipografia: **Schibsted Grotesk**.
 - [x] Janela de confirmação própria (`<dialog>`) antes de excluir lançamentos e categorias
 - [x] Logo do FinEquilibra na aba do navegador
 - [x] Perfil: ver e editar nome e e-mail, trocar a senha e excluir a conta
-- [ ] Perfil: foto (upload para o Cloudinary) e descrição
+- [x] Perfil: descrição "Sobre você", com contador de caracteres
+- [ ] Perfil: foto (upload para o Cloudinary)
 - [ ] Recuperação de senha por e-mail (precisa de endpoints novos na API)
 - [ ] Versão em Angular
 
@@ -61,7 +62,7 @@ Tipografia: **Schibsted Grotesk**.
 | `js/comum.js`       | Código usado por todas as páginas logadas: proteção pelo token, botão Sair, `formatarMoeda`, `formatarData` e `confirmar`, que abre a janela de confirmação e devolve uma `Promise` com a resposta.                                                                                                                                                                                         |
 | `js/login.js`       | Envia o formulário, guarda o token e abre o Início.                                                                                                                                                                                                                                                                                                                                         |
 | `js/lancamentos.js` | Busca as transações do mês e monta as linhas da tabela com `textContent` (o texto do usuário nunca vira HTML). Também carrega as categorias no formulário e envia novos lançamentos com `POST` e exclui com `DELETE`.                                                                                                                                                                       |
-| `js/perfil.js`      | Carrega e salva os dados do perfil, troca a senha e exclui a conta (com confirmação), apagando o token em seguida.                                                                                                                                                                                                                                                                          |
+| `js/perfil.js`      | Carrega e salva os dados do perfil (nome, e-mail e descrição, sempre enviando o perfil completo no `PUT`), troca a senha e exclui a conta (com confirmação), apagando o token em seguida.                                                                                                                                                                                                   |
 | `js/painel.js`      | Controla o mês exibido (objeto `Date`), busca o resumo e as dicas desse mês e preenche a frase, a barra e os cards.                                                                                                                                                                                                                                                                         |
 
 ## ▶️ Como rodar

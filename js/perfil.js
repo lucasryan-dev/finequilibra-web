@@ -1,6 +1,9 @@
+// ===== Elementos =====
 const formDados = document.querySelector("#form-dados");
 const botaoSalvar = document.querySelector("#botao-salvar");
 const mensagemDados = document.querySelector("#mensagem-dados");
+const campoDescricao = document.querySelector("#campo-descricao");
+const contadorDescricao = document.querySelector("#contador-descricao");
 
 const formSenha = document.querySelector("#form-senha");
 const botaoTrocarSenha = document.querySelector("#botao-trocar-senha");
@@ -9,9 +12,16 @@ const mensagemSenha = document.querySelector("#mensagem-senha");
 const botaoExcluirConta = document.querySelector("#botao-excluir-conta");
 const mensagemExcluir = document.querySelector("#mensagem-excluir");
 
+// ===== Funções de apoio =====
+function atualizarContador() {
+  contadorDescricao.textContent = `${campoDescricao.value.length}/500`;
+}
+
 function preencherFormulario(perfil) {
   document.querySelector("#campo-nome").value = perfil.nome;
   document.querySelector("#campo-email").value = perfil.email;
+  campoDescricao.value = perfil.descricao ?? ""; // null vira campo vazio
+  atualizarContador();
 }
 
 function tratarErro(erro, mensagem) {
@@ -23,6 +33,10 @@ function tratarErro(erro, mensagem) {
   }
 }
 
+// o contador muda a cada tecla
+campoDescricao.addEventListener("input", atualizarContador);
+
+// ===== Carregar e salvar os dados =====
 async function carregarPerfil() {
   try {
     const perfil = await buscarPerfil(token);
@@ -38,6 +52,7 @@ formDados.addEventListener("submit", async function (evento) {
   const dados = {
     nome: document.querySelector("#campo-nome").value.trim(),
     email: document.querySelector("#campo-email").value.trim(),
+    descricao: campoDescricao.value, // a API tira os espaços e transforma "" em null
   };
 
   botaoSalvar.disabled = true;
@@ -46,7 +61,7 @@ formDados.addEventListener("submit", async function (evento) {
 
   try {
     const perfil = await atualizarPerfil(token, dados);
-    preencherFormulario(perfil);
+    preencherFormulario(perfil); // mostra o que a API salvou de verdade
     mensagemDados.textContent = "Dados salvos.";
   } catch (erro) {
     tratarErro(erro, mensagemDados);
@@ -56,6 +71,7 @@ formDados.addEventListener("submit", async function (evento) {
   }
 });
 
+// ===== Trocar a senha =====
 formSenha.addEventListener("submit", async function (evento) {
   evento.preventDefault();
 
@@ -85,6 +101,7 @@ formSenha.addEventListener("submit", async function (evento) {
   }
 });
 
+// ===== Excluir a conta =====
 botaoExcluirConta.addEventListener("click", async function () {
   const confirmou = await confirmar(
     "Excluir sua conta?",
