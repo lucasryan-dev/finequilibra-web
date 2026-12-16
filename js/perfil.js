@@ -5,6 +5,12 @@ const mensagemDados = document.querySelector("#mensagem-dados");
 const campoDescricao = document.querySelector("#campo-descricao");
 const contadorDescricao = document.querySelector("#contador-descricao");
 
+const fotoPreview = document.querySelector("#foto-preview");
+const fotoIniciais = document.querySelector("#foto-iniciais");
+const campoFoto = document.querySelector("#campo-foto");
+const botaoEnviarFoto = document.querySelector("#botao-enviar-foto");
+const mensagemFoto = document.querySelector("#mensagem-foto");
+
 const formSenha = document.querySelector("#form-senha");
 const botaoTrocarSenha = document.querySelector("#botao-trocar-senha");
 const mensagemSenha = document.querySelector("#mensagem-senha");
@@ -12,16 +18,41 @@ const mensagemSenha = document.querySelector("#mensagem-senha");
 const botaoExcluirConta = document.querySelector("#botao-excluir-conta");
 const mensagemExcluir = document.querySelector("#mensagem-excluir");
 
+const TIPOS_DE_FOTO = ["image/jpeg", "image/png", "image/webp"];
+const TAMANHO_MAXIMO = 2 * 1024 * 1024; // 2 MB em bytes
+
+let fotoEscolhida = null;
+
 // ===== Funções de apoio =====
 function atualizarContador() {
   contadorDescricao.textContent = `${campoDescricao.value.length}/500`;
 }
 
+function iniciais(nome) {
+  const partes = nome.trim().split(" ").filter(Boolean);
+  const primeira = partes[0]?.[0] ?? "";
+  const ultima = partes.length > 1 ? partes[partes.length - 1][0] : "";
+  return (primeira + ultima).toUpperCase();
+}
+
+function mostrarFoto(perfil) {
+  if (perfil.fotoUrl) {
+    fotoPreview.src = perfil.fotoUrl;
+    fotoPreview.hidden = false;
+    fotoIniciais.hidden = true;
+  } else {
+    fotoIniciais.textContent = iniciais(perfil.nome);
+    fotoIniciais.hidden = false;
+    fotoPreview.hidden = true;
+  }
+}
+
 function preencherFormulario(perfil) {
   document.querySelector("#campo-nome").value = perfil.nome;
   document.querySelector("#campo-email").value = perfil.email;
-  campoDescricao.value = perfil.descricao ?? ""; // null vira campo vazio
+  campoDescricao.value = perfil.descricao ?? "";
   atualizarContador();
+  mostrarFoto(perfil);
 }
 
 function tratarErro(erro, mensagem) {
@@ -33,7 +64,6 @@ function tratarErro(erro, mensagem) {
   }
 }
 
-// o contador muda a cada tecla
 campoDescricao.addEventListener("input", atualizarContador);
 
 // ===== Carregar e salvar os dados =====
@@ -52,7 +82,7 @@ formDados.addEventListener("submit", async function (evento) {
   const dados = {
     nome: document.querySelector("#campo-nome").value.trim(),
     email: document.querySelector("#campo-email").value.trim(),
-    descricao: campoDescricao.value, // a API tira os espaços e transforma "" em null
+    descricao: campoDescricao.value,
   };
 
   botaoSalvar.disabled = true;
@@ -61,13 +91,68 @@ formDados.addEventListener("submit", async function (evento) {
 
   try {
     const perfil = await atualizarPerfil(token, dados);
-    preencherFormulario(perfil); // mostra o que a API salvou de verdade
+    preencherFormulario(perfil);
     mensagemDados.textContent = "Dados salvos.";
   } catch (erro) {
     tratarErro(erro, mensagemDados);
   } finally {
     botaoSalvar.disabled = false;
     botaoSalvar.textContent = "Salvar";
+  }
+});
+
+// ===== Foto: escolher e ver a prévia =====
+campoFoto.addEventListener("change", function () {
+  const arquivo = campoFoto.files[0];
+  mensagemFoto.textContent = "";
+
+  if (!arquivo) {
+    return;
+  }
+
+  // as mesmas regras da API, para avisar antes de enviar
+  if (!TIPOS_DE_FOTO.includes(arquivo.type)) {
+    mensagemFoto.textContent = "A foto deve ser JPG, PNG ou WEBP.";
+    campoFoto.value = "";
+    return;
+  }
+
+  if (arquivo.size > TAMANHO_MAXIMO) {
+    mensagemFoto.textContent = "A foto deve ter no máximo 2 MB.";
+    campoFoto.value = "";
+    return;
+  }
+
+  fotoEscolhida = arquivo;
+  fotoPreview.src = URL.createObjectURL(arquivo); // prévia: o arquivo ainda está só no computador
+  fotoPreview.hidden = false;
+  fotoIniciais.hidden = true;
+  botaoEnviarFoto.hidden = false;
+});
+
+// ===== Foto: enviar =====
+botaoEnviarFoto.addEventListener("click", async function () {
+  if (!fotoEscolhida) {
+    return;
+  }
+
+  botaoEnviarFoto.disabled = true;
+  botaoEnviarFoto.textContent = "Enviando...";
+  mensagemFoto.textContent = "";
+
+  try {
+    const perfil = await enviarFoto(token, fotoEscolhida);
+    URL.revokeObjectURL(fotoPreview.src); // libera a memória da prévia
+    mostrarFoto(perfil); // agora a foto vem do Cloudinary
+    mensagemFoto.textContent = "Foto atualizada.";
+    botaoEnviarFoto.hidden = true;
+    campoFoto.value = "";
+    fotoEscolhida = null;
+  } catch (erro) {
+    tratarErro(erro, mensagemFoto);
+  } finally {
+    botaoEnviarFoto.disabled = false;
+    botaoEnviarFoto.textContent = "Enviar foto";
   }
 });
 

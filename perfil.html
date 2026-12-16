@@ -33,6 +33,38 @@
 
       <section class="secao-perfil" aria-labelledby="titulo-dados">
         <h2 id="titulo-dados">Seus dados</h2>
+
+        <div class="foto-perfil">
+          <img id="foto-preview" class="foto" alt="Sua foto de perfil" hidden />
+          <span
+            id="foto-iniciais"
+            class="foto foto-iniciais"
+            aria-hidden="true"
+          ></span>
+
+          <div class="foto-acoes">
+            <label for="campo-foto" class="botao-secundario"
+              >Escolher foto</label
+            >
+            <input
+              id="campo-foto"
+              class="visualmente-oculto"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+            />
+            <button
+              type="button"
+              id="botao-enviar-foto"
+              class="botao-principal"
+              hidden
+            >
+              Enviar foto
+            </button>
+            <p class="dica-foto">JPG, PNG ou WEBP, até 2 MB.</p>
+            <p id="mensagem-foto" class="mensagem-form" role="status"></p>
+          </div>
+        </div>
+
         <form id="form-dados" class="form-perfil">
           <div class="campo">
             <label for="campo-nome">Nome</label>

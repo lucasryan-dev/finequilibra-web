@@ -1,5 +1,18 @@
 const API_URL = "https://controle-financeiro-api-uq3h.onrender.com";
 
+async function lerMensagemErro(resposta, mensagemPadrao) {
+  try {
+    const erro = await resposta.json();
+    if (erro.campos) {
+      return Object.values(erro.campos).join(" ");
+    }
+    if (erro.mensagem) {
+      return erro.mensagem;
+    }
+  } catch {}
+  return mensagemPadrao;
+}
+
 async function fazerLogin(email, senha) {
   const resposta = await fetch(`${API_URL}/auth/login`, {
     method: "POST",
@@ -13,6 +26,23 @@ async function fazerLogin(email, senha) {
 
   const dados = await resposta.json();
   return dados.token;
+}
+
+async function criarConta(nome, email, senha) {
+  const resposta = await fetch(`${API_URL}/auth/registro`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ nome: nome, email: email, senha: senha }),
+  });
+
+  if (!resposta.ok) {
+    throw new Error(
+      await lerMensagemErro(
+        resposta,
+        "Não foi possível criar a conta. Tente de novo.",
+      ),
+    );
+  }
 }
 
 async function buscarResumo(token, ano, mes) {
@@ -61,7 +91,7 @@ async function buscarTransacoes(token, inicio, fim) {
     },
   );
 
-  if (!resposta.status === 401) {
+  if (resposta.status === 401) {
     throw new Error("SESSAO_EXPIRADA");
   }
 
@@ -71,22 +101,6 @@ async function buscarTransacoes(token, inicio, fim) {
 
   const dados = await resposta.json();
   return dados.content;
-}
-
-async function buscarCategorias(token) {
-  const resposta = await fetch(`${API_URL}/categorias`, {
-    headers: { Authorization: `Bearer ${token}` },
-  });
-
-  if (resposta.status === 401) {
-    throw new Error("SESSAO_EXPIRADA");
-  }
-
-  if (!resposta.ok) {
-    throw new Error("Não foi possível carregar as categorias.");
-  }
-
-  return await resposta.json();
 }
 
 async function criarTransacao(token, transacao) {
@@ -125,27 +139,20 @@ async function excluirTransacao(token, id) {
   }
 }
 
-async function criarConta(nome, email, senha) {
-  const resposta = await fetch(`${API_URL}/auth/registro`, {
-    method: "POST",
-    headers: { "content-Type": "application/json" },
-    body: JSON.stringify({ nome: nome, email: email, senha: senha }),
+async function buscarCategorias(token) {
+  const resposta = await fetch(`${API_URL}/categorias`, {
+    headers: { Authorization: `Bearer ${token}` },
   });
 
-  if (!resposta.ok) {
-    let mensagem = "Não foi possível criar a conta. Tente de novo.";
-
-    try {
-      const erro = await resposta.json();
-      if (erro.campos) {
-        mensagem = Object.values(erro.campos).join(" ");
-      } else if (erro.mensagem) {
-        mensagem = erro.mensagem;
-      }
-    } catch {}
-
-    throw new Error(mensagem);
+  if (resposta.status === 401) {
+    throw new Error("SESSAO_EXPIRADA");
   }
+
+  if (!resposta.ok) {
+    throw new Error("Não foi possível carregar as categorias.");
+  }
+
+  return await resposta.json();
 }
 
 async function criarCategoria(token, categoria) {
@@ -155,7 +162,6 @@ async function criarCategoria(token, categoria) {
       "Content-Type": "application/json",
       Authorization: `Bearer ${token}`,
     },
-
     body: JSON.stringify(categoria),
   });
 
@@ -164,18 +170,9 @@ async function criarCategoria(token, categoria) {
   }
 
   if (!resposta.ok) {
-    let mensagem = "Não foi possível criar a categoria.";
-
-    try {
-      const erro = await resposta.json();
-      if (erro.campos) {
-        mensagem = Object.values(erro.campos).join(" ");
-      } else if (erro.mensagem) {
-        mensagem = erro.mensagem;
-      }
-    } catch {}
-
-    throw new Error(mensagem);
+    throw new Error(
+      await lerMensagemErro(resposta, "Não foi possível criar a categoria."),
+    );
   }
 
   return await resposta.json();
@@ -192,16 +189,9 @@ async function excluirCategoria(token, id) {
   }
 
   if (!resposta.ok) {
-    let mensagem = "Não foi possível excluir a categoria.";
-
-    try {
-      const erro = await resposta.json();
-      if (erro.mensagem) {
-        mensagem = erro.mensagem;
-      }
-    } catch {}
-
-    throw new Error(mensagem);
+    throw new Error(
+      await lerMensagemErro(resposta, "Não foi possível excluir a categoria."),
+    );
   }
 }
 
@@ -280,4 +270,27 @@ async function excluirConta(token) {
       await lerMensagemErro(resposta, "Não foi possível excluir a conta."),
     );
   }
+}
+
+async function enviarFoto(token, arquivo) {
+  const formulario = new FormData();
+  formulario.append("foto", arquivo);
+
+  const resposta = await fetch(`${API_URL}/usuarios/me/foto`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}` },
+    body: formulario,
+  });
+
+  if (resposta.status === 401) {
+    throw new Error("SESSAO_EXPIRADA");
+  }
+
+  if (!resposta.ok) {
+    throw new Error(
+      await lerMensagemErro(resposta, "Não foi possível enviar a foto."),
+    );
+  }
+
+  return await resposta.json();
 }
