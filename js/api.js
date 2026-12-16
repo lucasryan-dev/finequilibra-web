@@ -148,12 +148,12 @@ async function criarConta(nome, email, senha) {
   }
 }
 
-async function criarCategoria(token, categoria){
+async function criarCategoria(token, categoria) {
   const resposta = await fetch(`${API_URL}/categorias`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Authorization: `Bearer ${token}`, 
+      Authorization: `Bearer ${token}`,
     },
 
     body: JSON.stringify(categoria),
@@ -161,11 +161,10 @@ async function criarCategoria(token, categoria){
 
   if (resposta.status === 401) {
     throw new Error("SESSAO_EXPIRADA");
-    
   }
 
   if (!resposta.ok) {
-  let mensagem = "Não foi possível criar a categoria.";
+    let mensagem = "Não foi possível criar a categoria.";
 
     try {
       const erro = await resposta.json();
@@ -174,15 +173,12 @@ async function criarCategoria(token, categoria){
       } else if (erro.mensagem) {
         mensagem = erro.mensagem;
       }
-    } catch {
-    
-    }
+    } catch {}
 
     throw new Error(mensagem);
   }
 
   return await resposta.json();
-
 }
 
 async function excluirCategoria(token, id) {
@@ -203,12 +199,85 @@ async function excluirCategoria(token, id) {
       if (erro.mensagem) {
         mensagem = erro.mensagem;
       }
-    } catch {
-     
-    }
+    } catch {}
 
     throw new Error(mensagem);
   }
+}
 
+async function buscarPerfil(token) {
+  const resposta = await fetch(`${API_URL}/usuarios/me`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
 
+  if (resposta.status === 401) {
+    throw new Error("SESSAO_EXPIRADA");
+  }
+
+  if (!resposta.ok) {
+    throw new Error("Não foi possível carregar o seu perfil.");
+  }
+
+  return await resposta.json();
+}
+
+async function atualizarPerfil(token, dados) {
+  const resposta = await fetch(`${API_URL}/usuarios/me`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify(dados),
+  });
+
+  if (resposta.status === 401) {
+    throw new Error("SESSAO_EXPIRADA");
+  }
+
+  if (!resposta.ok) {
+    throw new Error(
+      await lerMensagemErro(resposta, "Não foi possível salvar os seus dados."),
+    );
+  }
+
+  return await resposta.json();
+}
+
+async function alterarSenha(token, senhaAtual, novaSenha) {
+  const resposta = await fetch(`${API_URL}/usuarios/me/senha`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+    body: JSON.stringify({ senhaAtual: senhaAtual, novaSenha: novaSenha }),
+  });
+
+  if (resposta.status === 401) {
+    throw new Error("SESSAO_EXPIRADA");
+  }
+
+  if (!resposta.ok) {
+    throw new Error(
+      await lerMensagemErro(resposta, "Não foi possível trocar a senha."),
+    );
+  }
+}
+
+async function excluirConta(token) {
+  const resposta = await fetch(`${API_URL}/usuarios/me`, {
+    method: "DELETE",
+    headers: { Authorization: `Bearer ${token}` },
+  });
+
+  if (resposta.status === 401) {
+    throw new Error("SESSAO_EXPIRADA");
+  }
+
+  if (!resposta.ok) {
+    throw new Error(
+      await lerMensagemErro(resposta, "Não foi possível excluir a conta."),
+    );
+  }
 }
