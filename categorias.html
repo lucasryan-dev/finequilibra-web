@@ -19,9 +19,12 @@
           <a href="painel.html">Início</a>
           <a href="lancamentos.html">Lançamentos</a>
           <a href="categorias.html" aria-current="page">Categorias</a>
+          <a href="perfil.html">Perfil</a>
         </nav>
 
-        <button type="button" id="botao-sair" class="botao-secundario">Sair</button>
+        <button type="button" id="botao-sair" class="botao-secundario">
+          Sair
+        </button>
       </div>
     </header>
 
@@ -31,7 +34,13 @@
       <form id="form-categoria" class="form-lancamento">
         <div class="campo campo-largo">
           <label for="campo-nome">Nome</label>
-          <input id="campo-nome" type="text" maxlength="50" required placeholder="Ex.: Transporte" />
+          <input
+            id="campo-nome"
+            type="text"
+            maxlength="50"
+            required
+            placeholder="Ex.: Transporte"
+          />
         </div>
 
         <div class="campo">
@@ -43,7 +52,9 @@
           </select>
         </div>
 
-        <button type="submit" id="botao-adicionar" class="botao-principal">Adicionar</button>
+        <button type="submit" id="botao-adicionar" class="botao-principal">
+          Adicionar
+        </button>
       </form>
 
       <p id="mensagem-form" class="mensagem-form"></p>
@@ -71,12 +82,18 @@
       <p id="mensagem-erro"></p>
     </main>
 
-    <dialog id="dialogo-confirmar" class="dialogo" aria-labelledby="dialogo-titulo">
+    <dialog
+      id="dialogo-confirmar"
+      class="dialogo"
+      aria-labelledby="dialogo-titulo"
+    >
       <form method="dialog">
         <h2 id="dialogo-titulo">Confirmar</h2>
         <p id="dialogo-texto"></p>
         <div class="dialogo-botoes">
-          <button value="cancelar" class="botao-secundario" autofocus>Cancelar</button>
+          <button value="cancelar" class="botao-secundario" autofocus>
+            Cancelar
+          </button>
           <button value="confirmar" class="botao-perigo">Excluir</button>
         </div>
       </form>
