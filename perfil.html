@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FinEquilibra · Perfil</title>
+    <link rel="icon" href="img/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="cabecalho">
+      <div class="cabecalho-conteudo">
+        <div class="marca">
+          <img src="img/logo.svg" alt="" width="34" height="34" />
+          <span>FinEquilibra</span>
+        </div>
+
+        <nav class="menu" aria-label="Principal">
+          <a href="painel.html">Início</a>
+          <a href="lancamentos.html">Lançamentos</a>
+          <a href="categorias.html">Categorias</a>
+          <a href="perfil.html" aria-current="page">Perfil</a>
+        </nav>
+
+        <button type="button" id="botao-sair" class="botao-secundario">
+          Sair
+        </button>
+      </div>
+    </header>
+
+    <main class="pagina">
+      <h1 class="titulo-pagina">Perfil</h1>
+
+      <section class="secao-perfil" aria-labelledby="titulo-dados">
+        <h2 id="titulo-dados">Seus dados</h2>
+        <form id="form-dados" class="form-perfil">
+          <div class="campo">
+            <label for="campo-nome">Nome</label>
+            <input
+              id="campo-nome"
+              type="text"
+              autocomplete="name"
+              maxlength="100"
+              required
+            />
+          </div>
+
+          <div class="campo">
+            <label for="campo-email">E-mail</label>
+            <input
+              id="campo-email"
+              type="email"
+              autocomplete="email"
+              maxlength="150"
+              required
+            />
+          </div>
+
+          <button type="submit" id="botao-salvar" class="botao-principal">
+            Salvar
+          </button>
+        </form>
+        <p id="mensagem-dados" class="mensagem-form" role="status"></p>
+      </section>
+
+      <section class="secao-perfil" aria-labelledby="titulo-senha">
+        <h2 id="titulo-senha">Senha</h2>
+        <form id="form-senha" class="form-perfil">
+          <div class="campo">
+            <label for="campo-senha-atual">Senha atual</label>
+            <input
+              id="campo-senha-atual"
+              type="password"
+              autocomplete="current-password"
+              required
+            />
+          </div>
+
+          <div class="campo">
+            <label for="campo-nova-senha">Nova senha</label>
+            <input
+              id="campo-nova-senha"
+              type="password"
+              autocomplete="new-password"
+              minlength="8"
+              required
+            />
+          </div>
+
+          <div class="campo">
+            <label for="campo-confirmar-senha">Confirme a nova senha</label>
+            <input
+              id="campo-confirmar-senha"
+              type="password"
+              autocomplete="new-password"
+              minlength="8"
+              required
+            />
+          </div>
+
+          <button type="submit" id="botao-trocar-senha" class="botao-principal">
+            Trocar senha
+          </button>
+        </form>
+        <p id="mensagem-senha" class="mensagem-form" role="status"></p>
+      </section>
+
+      <section
+        class="secao-perfil secao-perigo"
+        aria-labelledby="titulo-excluir"
+      >
+        <h2 id="titulo-excluir">Excluir conta</h2>
+        <p>
+          Apaga sua conta, suas categorias e seus lançamentos. Não dá para
+          desfazer.
+        </p>
+        <button type="button" id="botao-excluir-conta" class="botao-perigo">
+          Excluir minha conta
+        </button>
+        <p id="mensagem-excluir" class="mensagem-form" role="status"></p>
+      </section>
+
+      <p id="mensagem-erro"></p>
+    </main>
+
+    <dialog
+      id="dialogo-confirmar"
+      class="dialogo"
+      aria-labelledby="dialogo-titulo"
+    >
+      <form method="dialog">
+        <h2 id="dialogo-titulo">Confirmar</h2>
+        <p id="dialogo-texto"></p>
+        <div class="dialogo-botoes">
+          <button value="cancelar" class="botao-secundario" autofocus>
+            Cancelar
+          </button>
+          <button value="confirmar" class="botao-perigo">Excluir</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="js/api.js"></script>
+    <script src="js/comum.js"></script>
+    <script src="js/perfil.js"></script>
+  </body>
+</html>

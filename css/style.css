@@ -627,3 +627,41 @@ button.botao-principal:disabled {
   outline: 3px solid var(--voce);
   outline-offset: 2px;
 }
+
+/* ===== Página Perfil ===== */
+.secao-perfil {
+  max-width: 560px;
+  padding: 24px;
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.secao-perfil h2 {
+  font-size: 20px;
+  margin: 0 0 16px;
+}
+
+.form-perfil {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-perfil .botao-principal {
+  align-self: flex-start;
+  padding: 0 24px;
+}
+
+.secao-perigo {
+  border-color: #f0b7b0;
+}
+
+.secao-perigo p {
+  color: var(--texto-suave);
+  margin: 0 0 16px;
+}
+
+.secao-perfil .mensagem-form {
+  margin: 12px 0 0;
+}
