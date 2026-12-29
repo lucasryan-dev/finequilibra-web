@@ -294,3 +294,27 @@ async function enviarFoto(token, arquivo) {
 
   return await resposta.json();
 }
+
+async function solicitarRecuperacao(email) {
+  const resposta = await fetch(`${API_URL}/auth/esqueci-senha`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email }),
+  });
+
+  if (!resposta.ok) {
+    throw new Error(await lerMensagemErro(resposta));
+  }
+}
+
+async function redefinirSenha(token, novaSenha) {
+  const resposta = await fetch(`${API_URL}/auth/redefinir-senha`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ token, novaSenha }),
+  });
+
+  if (!resposta.ok) {
+    throw new Error(await lerMensagemErro(resposta));
+  }
+}

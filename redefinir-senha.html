@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nova senha · FinEquilibra</title>
+    <link rel="icon" href="img/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main class="pagina-auth">
+      <form id="form-redefinir" class="form-auth" novalidate>
+        <h1>Criar nova senha</h1>
+
+        <label for="campo-senha">Nova senha</label>
+        <input
+          type="password"
+          id="campo-senha"
+          required
+          minlength="8"
+          autocomplete="new-password"
+        />
+
+        <label for="campo-confirmar">Confirme a nova senha</label>
+        <input
+          type="password"
+          id="campo-confirmar"
+          required
+          minlength="8"
+          autocomplete="new-password"
+        />
+
+        <button type="submit" id="botao-salvar">Salvar nova senha</button>
+
+        <p id="mensagem" role="status"></p>
+        <p class="link-secundario"><a href="index.html">Ir para o login</a></p>
+      </form>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/redefinir-senha.js"></script>
+  </body>
+</html>
