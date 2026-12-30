@@ -28,13 +28,6 @@ function atualizarContador() {
   contadorDescricao.textContent = `${campoDescricao.value.length}/500`;
 }
 
-function iniciais(nome) {
-  const partes = nome.trim().split(" ").filter(Boolean);
-  const primeira = partes[0]?.[0] ?? "";
-  const ultima = partes.length > 1 ? partes[partes.length - 1][0] : "";
-  return (primeira + ultima).toUpperCase();
-}
-
 function mostrarFoto(perfil) {
   if (perfil.fotoUrl) {
     fotoPreview.src = perfil.fotoUrl;
@@ -47,7 +40,25 @@ function mostrarFoto(perfil) {
   }
 }
 
+function preencherCartao(perfil) {
+  document.querySelector("#cartao-nome").textContent = perfil.nome;
+  document.querySelector("#cartao-email").textContent = perfil.email;
+
+  const descricao = document.querySelector("#cartao-descricao");
+
+  if (perfil.descricao) {
+    descricao.textContent = perfil.descricao;
+    descricao.classList.remove("vazia");
+  } else {
+    descricao.textContent =
+      'Conte um pouco sobre você na seção "Dados pessoais".';
+    descricao.classList.add("vazia");
+  }
+}
+
 function preencherFormulario(perfil) {
+  preencherCartao(perfil);
+  atualizarCabecalho(perfil);
   document.querySelector("#campo-nome").value = perfil.nome;
   document.querySelector("#campo-email").value = perfil.email;
   campoDescricao.value = perfil.descricao ?? "";
@@ -66,7 +77,7 @@ function tratarErro(erro, mensagem) {
 
 campoDescricao.addEventListener("input", atualizarContador);
 
-// ===== Carregar e salvar os dados =====
+// ===== Carregar os dados =====
 async function carregarPerfil() {
   try {
     const perfil = await buscarPerfil(token);
@@ -76,6 +87,29 @@ async function carregarPerfil() {
   }
 }
 
+async function carregarResumo() {
+  const campoLancamentos = document.querySelector("#resumo-lancamentos");
+  const campoCategorias = document.querySelector("#resumo-categorias");
+
+  try {
+    const [totalLancamentos, categorias] = await Promise.all([
+      contarLancamentos(token),
+      buscarCategorias(token),
+    ]);
+
+    campoLancamentos.textContent =
+      totalLancamentos > 0 ? totalLancamentos : "Nenhum ainda";
+    campoLancamentos.classList.toggle("resumo-texto", totalLancamentos === 0);
+
+    campoCategorias.textContent = categorias.length;
+  } catch (erro) {
+    console.error("Erro no resumo:", erro);
+    campoLancamentos.textContent = "–";
+    campoCategorias.textContent = "–";
+  }
+}
+
+// ===== Salvar os dados =====
 formDados.addEventListener("submit", async function (evento) {
   evento.preventDefault();
 
@@ -144,6 +178,7 @@ botaoEnviarFoto.addEventListener("click", async function () {
     const perfil = await enviarFoto(token, fotoEscolhida);
     URL.revokeObjectURL(fotoPreview.src); // libera a memória da prévia
     mostrarFoto(perfil); // agora a foto vem do Cloudinary
+    atualizarCabecalho(perfil);
     mensagemFoto.textContent = "Foto atualizada.";
     botaoEnviarFoto.hidden = true;
     campoFoto.value = "";
@@ -152,7 +187,7 @@ botaoEnviarFoto.addEventListener("click", async function () {
     tratarErro(erro, mensagemFoto);
   } finally {
     botaoEnviarFoto.disabled = false;
-    botaoEnviarFoto.textContent = "Enviar foto";
+    botaoEnviarFoto.textContent = "Salvar nova foto";
   }
 });
 
@@ -211,43 +246,6 @@ botaoExcluirConta.addEventListener("click", async function () {
   }
 });
 
-function preencherCartao(perfil) {
-  document.getElementById("cartao-nome").textContent = perfil.nome;
-  document.getElementById("cartao-email").textContent = perfil.email;
-
-  const descricao = document.getElementById("cartao-descricao");
-
-  if (perfil.descricao) {
-    descricao.textContent = perfil.descricao;
-    descricao.classList.remove("vazia");
-  } else {
-    descricao.textContent =
-      'Conte um pouco sobre você na seção "Dados pessoais".';
-    descricao.classList.add("vazia");
-  }
-}
-
-async function carregarResumo() {
-  const campoLancamentos = document.getElementById("resumo-lancamentos");
-  const campoCategorias = document.getElementById("resumo-categorias");
-
-  try {
-    const [totalLancamentos, categorias] = await Promise.all([
-      contarLancamentos(token),
-      buscarCategorias(token),
-    ]);
-
-    campoLancamentos.textContent =
-      totalLancamentos > 0 ? totalLancamentos : "Nenhum ainda";
-    campoLancamentos.classList.toggle("resumo-texto", totalLancamentos === 0);
-
-    campoCategorias.textContent = categorias.length;
-  } catch (erro) {
-    console.error("Erro no resumo:", erro);
-    campoLancamentos.textContent = "–";
-    campoCategorias.textContent = "–";
-  }
-}
-
+// ===== Início =====
 carregarPerfil();
 carregarResumo();
