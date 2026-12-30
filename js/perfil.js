@@ -211,4 +211,43 @@ botaoExcluirConta.addEventListener("click", async function () {
   }
 });
 
+function preencherCartao(perfil) {
+  document.getElementById("cartao-nome").textContent = perfil.nome;
+  document.getElementById("cartao-email").textContent = perfil.email;
+
+  const descricao = document.getElementById("cartao-descricao");
+
+  if (perfil.descricao) {
+    descricao.textContent = perfil.descricao;
+    descricao.classList.remove("vazia");
+  } else {
+    descricao.textContent =
+      'Conte um pouco sobre você na seção "Dados pessoais".';
+    descricao.classList.add("vazia");
+  }
+}
+
+async function carregarResumo() {
+  const campoLancamentos = document.getElementById("resumo-lancamentos");
+  const campoCategorias = document.getElementById("resumo-categorias");
+
+  try {
+    const [totalLancamentos, categorias] = await Promise.all([
+      contarLancamentos(token),
+      buscarCategorias(token),
+    ]);
+
+    campoLancamentos.textContent =
+      totalLancamentos > 0 ? totalLancamentos : "Nenhum ainda";
+    campoLancamentos.classList.toggle("resumo-texto", totalLancamentos === 0);
+
+    campoCategorias.textContent = categorias.length;
+  } catch (erro) {
+    console.error("Erro no resumo:", erro);
+    campoLancamentos.textContent = "–";
+    campoCategorias.textContent = "–";
+  }
+}
+
 carregarPerfil();
+carregarResumo();

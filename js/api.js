@@ -318,3 +318,20 @@ async function redefinirSenha(token, novaSenha) {
     throw new Error(await lerMensagemErro(resposta));
   }
 }
+
+async function contarLancamentos(token) {
+  const resposta = await fetch(`${API_URL}/transacoes?size=1`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+
+  if (resposta.status === 401) {
+    throw new Error("SESSAO_EXPIRADA");
+  }
+
+  if (!resposta.ok) {
+    throw new Error("Não foi possível contar os lançamentos.");
+  }
+
+  const dados = await resposta.json();
+  return dados.page.totalElements;
+}

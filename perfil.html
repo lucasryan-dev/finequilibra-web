@@ -29,139 +29,185 @@
     </header>
 
     <main class="pagina">
-      <h1 class="titulo-pagina">Perfil</h1>
+      <h1 class="visualmente-oculto">Perfil</h1>
 
-      <section class="secao-perfil" aria-labelledby="titulo-dados">
-        <h2 id="titulo-dados">Seus dados</h2>
+      <section class="cartao-perfil" aria-labelledby="cartao-nome">
+        <div class="cartao-capa"></div>
 
-        <div class="foto-perfil">
-          <img id="foto-preview" class="foto" alt="Sua foto de perfil" hidden />
-          <span
-            id="foto-iniciais"
-            class="foto foto-iniciais"
-            aria-hidden="true"
-          ></span>
+        <div class="cartao-corpo">
+          <div class="cartao-foto">
+            <img
+              id="foto-preview"
+              class="foto"
+              alt="Sua foto de perfil"
+              hidden
+            />
+            <span
+              id="foto-iniciais"
+              class="foto foto-iniciais"
+              aria-hidden="true"
+            ></span>
 
-          <div class="foto-acoes">
-            <label for="campo-foto" class="botao-secundario"
-              >Escolher foto</label
-            >
+            <label for="campo-foto" class="foto-trocar" title="Trocar foto">
+              <span aria-hidden="true">📷</span>
+              <span class="visualmente-oculto">Escolher nova foto</span>
+            </label>
             <input
               id="campo-foto"
               class="visualmente-oculto"
               type="file"
               accept="image/jpeg,image/png,image/webp"
             />
+          </div>
+
+          <div class="cartao-info">
+            <h2 id="cartao-nome">Carregando...</h2>
+            <p id="cartao-email" class="cartao-email"></p>
+            <p id="cartao-descricao" class="cartao-descricao"></p>
+          </div>
+
+          <div class="cartao-acoes-foto">
             <button
               type="button"
               id="botao-enviar-foto"
               class="botao-principal"
               hidden
             >
-              Enviar foto
+              Salvar nova foto
             </button>
-            <p class="dica-foto">JPG, PNG ou WEBP, até 2 MB.</p>
+            <p class="dica-foto">
+              Passe o mouse na foto para trocar. JPG, PNG ou WEBP, até 2 MB.
+            </p>
             <p id="mensagem-foto" class="mensagem-form" role="status"></p>
           </div>
         </div>
+      </section>
 
-        <form id="form-dados" class="form-perfil">
-          <div class="campo">
-            <label for="campo-nome">Nome</label>
-            <input
-              id="campo-nome"
-              type="text"
-              autocomplete="name"
-              maxlength="100"
-              required
-            />
-          </div>
+      <div class="grade-perfil">
+        <section class="secao-perfil" aria-labelledby="titulo-dados">
+          <h2 id="titulo-dados">Dados pessoais</h2>
 
-          <div class="campo">
-            <label for="campo-email">E-mail</label>
-            <input
-              id="campo-email"
-              type="email"
-              autocomplete="email"
-              maxlength="150"
-              required
-            />
-          </div>
+          <form id="form-dados" class="form-perfil">
+            <div class="campo">
+              <label for="campo-nome">Nome</label>
+              <input
+                id="campo-nome"
+                type="text"
+                autocomplete="name"
+                maxlength="100"
+                required
+              />
+            </div>
 
-          <div class="campo">
-            <label for="campo-descricao">Sobre você</label>
-            <textarea
-              id="campo-descricao"
-              maxlength="500"
-              rows="4"
-              placeholder="Conte um pouco sobre você e seus objetivos financeiros."
-            ></textarea>
-            <span id="contador-descricao" class="contador">0/500</span>
-          </div>
+            <div class="campo">
+              <label for="campo-email">E-mail</label>
+              <input
+                id="campo-email"
+                type="email"
+                autocomplete="email"
+                maxlength="150"
+                required
+              />
+            </div>
 
-          <button type="submit" id="botao-salvar" class="botao-principal">
-            Salvar
+            <div class="campo">
+              <label for="campo-descricao">Sobre você</label>
+              <textarea
+                id="campo-descricao"
+                maxlength="500"
+                rows="4"
+                placeholder="Conte um pouco sobre você e seus objetivos financeiros."
+              ></textarea>
+              <span id="contador-descricao" class="contador">0/500</span>
+            </div>
+
+            <button type="submit" id="botao-salvar" class="botao-principal">
+              Salvar
+            </button>
+          </form>
+          <p id="mensagem-dados" class="mensagem-form" role="status"></p>
+        </section>
+
+        <section class="secao-perfil" aria-labelledby="titulo-senha">
+          <h2 id="titulo-senha">Segurança</h2>
+          <form id="form-senha" class="form-perfil">
+            <div class="campo">
+              <label for="campo-senha-atual">Senha atual</label>
+              <input
+                id="campo-senha-atual"
+                type="password"
+                autocomplete="current-password"
+                required
+              />
+            </div>
+
+            <div class="campo">
+              <label for="campo-nova-senha">Nova senha</label>
+              <input
+                id="campo-nova-senha"
+                type="password"
+                autocomplete="new-password"
+                minlength="8"
+                required
+              />
+            </div>
+
+            <div class="campo">
+              <label for="campo-confirmar-senha">Confirme a nova senha</label>
+              <input
+                id="campo-confirmar-senha"
+                type="password"
+                autocomplete="new-password"
+                minlength="8"
+                required
+              />
+            </div>
+
+            <button
+              type="submit"
+              id="botao-trocar-senha"
+              class="botao-principal"
+            >
+              Trocar senha
+            </button>
+          </form>
+          <p id="mensagem-senha" class="mensagem-form" role="status"></p>
+        </section>
+
+        <section class="secao-perfil" aria-labelledby="titulo-resumo">
+          <h2 id="titulo-resumo">Seu resumo</h2>
+
+          <dl class="resumo-numeros">
+            <div class="resumo-item">
+              <dt>Lançamentos registrados</dt>
+              <dd id="resumo-lancamentos">–</dd>
+            </div>
+            <div class="resumo-item">
+              <dt>Categorias</dt>
+              <dd id="resumo-categorias">–</dd>
+            </div>
+          </dl>
+
+          <a href="lancamentos.html" class="botao-secundario"
+            >Ver lançamentos</a
+          >
+        </section>
+
+        <section
+          class="secao-perfil secao-perigo"
+          aria-labelledby="titulo-excluir"
+        >
+          <h2 id="titulo-excluir">Excluir conta</h2>
+          <p>
+            Apaga sua conta, suas categorias e seus lançamentos. Não dá para
+            desfazer.
+          </p>
+          <button type="button" id="botao-excluir-conta" class="botao-perigo">
+            Excluir minha conta
           </button>
-        </form>
-        <p id="mensagem-dados" class="mensagem-form" role="status"></p>
-      </section>
-
-      <section class="secao-perfil" aria-labelledby="titulo-senha">
-        <h2 id="titulo-senha">Senha</h2>
-        <form id="form-senha" class="form-perfil">
-          <div class="campo">
-            <label for="campo-senha-atual">Senha atual</label>
-            <input
-              id="campo-senha-atual"
-              type="password"
-              autocomplete="current-password"
-              required
-            />
-          </div>
-
-          <div class="campo">
-            <label for="campo-nova-senha">Nova senha</label>
-            <input
-              id="campo-nova-senha"
-              type="password"
-              autocomplete="new-password"
-              minlength="8"
-              required
-            />
-          </div>
-
-          <div class="campo">
-            <label for="campo-confirmar-senha">Confirme a nova senha</label>
-            <input
-              id="campo-confirmar-senha"
-              type="password"
-              autocomplete="new-password"
-              minlength="8"
-              required
-            />
-          </div>
-
-          <button type="submit" id="botao-trocar-senha" class="botao-principal">
-            Trocar senha
-          </button>
-        </form>
-        <p id="mensagem-senha" class="mensagem-form" role="status"></p>
-      </section>
-
-      <section
-        class="secao-perfil secao-perigo"
-        aria-labelledby="titulo-excluir"
-      >
-        <h2 id="titulo-excluir">Excluir conta</h2>
-        <p>
-          Apaga sua conta, suas categorias e seus lançamentos. Não dá para
-          desfazer.
-        </p>
-        <button type="button" id="botao-excluir-conta" class="botao-perigo">
-          Excluir minha conta
-        </button>
-        <p id="mensagem-excluir" class="mensagem-form" role="status"></p>
-      </section>
+          <p id="mensagem-excluir" class="mensagem-form" role="status"></p>
+        </section>
+      </div>
 
       <p id="mensagem-erro"></p>
     </main>
