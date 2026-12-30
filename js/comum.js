@@ -103,7 +103,31 @@ async function carregarCabecalho() {
   }
 }
 
+function criarBotaoTema() {
+  const botao = document.createElement("button");
+  botao.type = "button";
+  botao.className = "botao-tema";
+
+  function atualizarIcone() {
+    const escuro = document.documentElement.dataset.tema === "escuro";
+    botao.textContent = escuro ? "☀️" : "🌙";
+    botao.setAttribute(
+      "aria-label",
+      escuro ? "Usar tema claro" : "Usar tema escuro",
+    );
+  }
+
+  botao.addEventListener("click", function () {
+    alternarTema();
+    atualizarIcone();
+  });
+
+  atualizarIcone();
+  botaoSair.before(botao);
+}
+
 if (token) {
   criarUsuarioNoCabecalho();
+  criarBotaoTema();
   carregarCabecalho();
 }
