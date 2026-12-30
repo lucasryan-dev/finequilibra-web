@@ -1,6 +1,102 @@
 const hoje = new Date();
 let dataAtual = new Date(hoje.getFullYear(), hoje.getMonth(), 1);
 
+const formulario = document.querySelector("#form-lancamento");
+const botaoAdicionar = document.querySelector("#botao-adicionar");
+const mensagemForm = document.querySelector("#mensagem-form");
+const mensagemPagina = document.querySelector("#mensagem-pagina");
+const dialogoLancamento = document.querySelector("#dialogo-lancamento");
+
+const EMOJIS = {
+  salario: "💰",
+  moradia: "🏠",
+  alimentacao: "🛒",
+  transporte: "🚗",
+  saude: "💊",
+  lazer: "🎬",
+  educacao: "📚",
+  outros: "📦",
+};
+
+// ===== Funções de apoio =====
+function semAcento(texto) {
+  return texto
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
+
+function emojiDa(transacao) {
+  const emoji = EMOJIS[semAcento(transacao.categoria.nome)];
+  if (emoji) {
+    return emoji;
+  }
+  return transacao.tipo === "RECEITA" ? "💵" : "🧾";
+}
+
+function valorComSinal(transacao) {
+  const sinal = transacao.tipo === "RECEITA" ? "+ " : "− ";
+  return sinal + formatarMoeda(transacao.valor);
+}
+
+function criar(tag, classe, texto) {
+  const elemento = document.createElement(tag);
+  if (classe) {
+    elemento.className = classe;
+  }
+  if (texto !== undefined) {
+    elemento.textContent = texto;
+  }
+  return elemento;
+}
+
+function dataDeHoje() {
+  const agora = new Date();
+  const ano = agora.getFullYear();
+  const mes = String(agora.getMonth() + 1).padStart(2, "0");
+  const dia = String(agora.getDate()).padStart(2, "0");
+  return `${ano}-${mes}-${dia}`;
+}
+
+function dataDeOntem() {
+  const ontem = new Date();
+  ontem.setDate(ontem.getDate() - 1);
+  const ano = ontem.getFullYear();
+  const mes = String(ontem.getMonth() + 1).padStart(2, "0");
+  const dia = String(ontem.getDate()).padStart(2, "0");
+  return `${ano}-${mes}-${dia}`;
+}
+
+function tituloDoDia(texto) {
+  if (texto === dataDeHoje()) {
+    return "Hoje";
+  }
+  if (texto === dataDeOntem()) {
+    return "Ontem";
+  }
+
+  const [ano, mes, dia] = texto.split("-").map(Number);
+  const data = new Date(ano, mes - 1, dia);
+  const titulo = data
+    .toLocaleDateString("pt-BR", {
+      weekday: "short",
+      day: "numeric",
+      month: "short",
+    })
+    .replaceAll(".", "");
+  return titulo[0].toUpperCase() + titulo.slice(1);
+}
+
+function tratarErro(erro, mensagem) {
+  if (erro.message === "SESSAO_EXPIRADA") {
+    localStorage.removeItem("token");
+    window.location.href = "index.html";
+  } else {
+    mensagem.textContent = erro.message;
+  }
+}
+
+// ===== Título do mês =====
 function atualizarTitulo() {
   const mesAno = dataAtual.toLocaleDateString("pt-BR", {
     month: "long",
@@ -16,45 +112,131 @@ function mudarMes(quantidade) {
     dataAtual.getMonth() + quantidade,
     1,
   );
+  mensagemPagina.textContent = "";
   carregarLancamentos();
 }
 
-function mostrarLancamentos(lista) {
-  const corpo = document.querySelector("#lista-lancamentos");
-  corpo.innerHTML = "";
+// ===== Montar a tela =====
+function criarItem(transacao, comExcluir) {
+  const item = criar("li", "item-lancamento");
 
-  document.querySelector("#lista-vazia").hidden = lista.length !== 0;
+  const icone = criar("span", "item-icone", emojiDa(transacao));
+  icone.setAttribute("aria-hidden", "true");
 
-  lista.forEach(function (transacao) {
-    const linha = document.createElement("tr");
-    linha.innerHTML =
-      "<td></td><td></td><td></td><td class='coluna-valor'></td><td class='coluna-acoes'></td>";
-    const celulas = linha.querySelectorAll("td");
+  const info = criar("div", "item-info");
+  info.append(
+    criar("span", "item-descricao", transacao.descricao),
+    criar(
+      "span",
+      `item-categoria grupo-${transacao.categoria.grupo.toLowerCase()}`,
+      transacao.categoria.nome,
+    ),
+  );
 
-    celulas[0].textContent = formatarData(transacao.data);
-    celulas[1].textContent = transacao.descricao;
-    celulas[2].textContent = transacao.categoria.nome;
+  const valor = criar("span", "item-valor", valorComSinal(transacao));
+  if (transacao.tipo === "RECEITA") {
+    valor.classList.add("valor-receita");
+  }
 
-    const sinal = transacao.tipo === "RECEITA" ? "+ " : "− ";
-    celulas[3].textContent = sinal + formatarMoeda(transacao.valor);
-    if (transacao.tipo === "RECEITA") {
-      celulas[3].classList.add("valor-receita");
-    }
+  item.append(icone, info, valor);
 
-    const botaoExcluir = document.createElement("button");
+  if (comExcluir) {
+    const botaoExcluir = criar("button", "item-excluir", "×");
     botaoExcluir.type = "button";
-    botaoExcluir.className = "botao-excluir";
-    botaoExcluir.textContent = "Excluir";
     botaoExcluir.setAttribute("aria-label", `Excluir ${transacao.descricao}`);
     botaoExcluir.addEventListener("click", function () {
       excluir(transacao);
     });
-    celulas[4].appendChild(botaoExcluir);
+    item.append(botaoExcluir);
+  }
 
-    corpo.appendChild(linha);
+  return item;
+}
+
+function mostrarTotais(lista) {
+  let receitas = 0;
+  let despesas = 0;
+
+  lista.forEach(function (transacao) {
+    if (transacao.tipo === "RECEITA") {
+      receitas += transacao.valor;
+    } else {
+      despesas += transacao.valor;
+    }
+  });
+
+  const saldo = receitas - despesas;
+
+  document.querySelector("#total-receitas").textContent =
+    formatarMoeda(receitas);
+  document.querySelector("#total-despesas").textContent =
+    formatarMoeda(despesas);
+
+  const campoSaldo = document.querySelector("#total-saldo");
+  campoSaldo.textContent = formatarMoeda(saldo);
+  campoSaldo.classList.toggle("valor-receita", saldo > 0);
+  campoSaldo.classList.toggle("valor-negativo", saldo < 0);
+}
+
+function mostrarMaioresGastos(lista) {
+  const despesas = lista
+    .filter((transacao) => transacao.tipo === "DESPESA")
+    .sort((a, b) => b.valor - a.valor)
+    .slice(0, 5);
+
+  const secao = document.querySelector("#maiores-gastos");
+  const listaMaiores = document.querySelector("#lista-maiores");
+  listaMaiores.innerHTML = "";
+
+  secao.hidden = despesas.length === 0;
+
+  despesas.forEach(function (transacao) {
+    listaMaiores.append(criarItem(transacao, false));
   });
 }
 
+function mostrarPorDia(lista) {
+  const container = document.querySelector("#lista-lancamentos");
+  container.innerHTML = "";
+
+  document.querySelector("#lista-vazia").hidden = lista.length !== 0;
+
+  const dias = new Map();
+  lista.forEach(function (transacao) {
+    if (!dias.has(transacao.data)) {
+      dias.set(transacao.data, []);
+    }
+    dias.get(transacao.data).push(transacao);
+  });
+
+  dias.forEach(function (transacoesDoDia, data) {
+    const totalDoDia = transacoesDoDia.reduce(function (soma, transacao) {
+      return transacao.tipo === "RECEITA"
+        ? soma + transacao.valor
+        : soma - transacao.valor;
+    }, 0);
+
+    const grupo = criar("div", "grupo-dia");
+
+    const cabecalhoDia = criar("div", "grupo-dia-cabecalho");
+    const total = criar(
+      "span",
+      "grupo-dia-total",
+      (totalDoDia >= 0 ? "+ " : "− ") + formatarMoeda(Math.abs(totalDoDia)),
+    );
+    cabecalhoDia.append(criar("h3", "", tituloDoDia(data)), total);
+
+    const itens = criar("ul", "lista-itens");
+    transacoesDoDia.forEach(function (transacao) {
+      itens.append(criarItem(transacao, true));
+    });
+
+    grupo.append(cabecalhoDia, itens);
+    container.append(grupo);
+  });
+}
+
+// ===== Carregar os dados =====
 async function carregarLancamentos() {
   try {
     atualizarTitulo();
@@ -68,27 +250,12 @@ async function carregarLancamentos() {
     const fim = `${ano}-${mesTexto}-${ultimoDia}`;
 
     const lista = await buscarTransacoes(token, inicio, fim);
-    mostrarLancamentos(lista);
+    mostrarTotais(lista);
+    mostrarMaioresGastos(lista);
+    mostrarPorDia(lista);
   } catch (erro) {
-    if (erro.message === "SESSAO_EXPIRADA") {
-      localStorage.removeItem("token");
-      window.location.href = "index.html";
-    } else {
-      document.querySelector("#mensagem-erro").textContent = erro.message;
-    }
+    tratarErro(erro, document.querySelector("#mensagem-erro"));
   }
-}
-
-const formulario = document.querySelector("#form-lancamento");
-const botaoAdicionar = document.querySelector("#botao-adicionar");
-const mensagemForm = document.querySelector("#mensagem-form");
-
-function dataDeHoje() {
-  const agora = new Date();
-  const ano = agora.getFullYear();
-  const mes = String(agora.getMonth() + 1).padStart(2, "0");
-  const dia = String(agora.getDate()).padStart(2, "0");
-  return `${ano}-${mes}-${dia}`;
 }
 
 async function carregarCategorias() {
@@ -104,14 +271,23 @@ async function carregarCategorias() {
       select.appendChild(opcao);
     });
   } catch (erro) {
-    if (erro.message === "SESSAO_EXPIRADA") {
-      localStorage.removeItem("token");
-      window.location.href = "index.html";
-    } else {
-      mensagemForm.textContent = erro.message;
-    }
+    tratarErro(erro, mensagemForm);
   }
 }
+
+// ===== Novo lançamento (janela) =====
+document.querySelector("#botao-novo").addEventListener("click", function () {
+  formulario.reset();
+  document.querySelector("#campo-data").value = dataDeHoje();
+  mensagemForm.textContent = "";
+  dialogoLancamento.showModal();
+});
+
+document
+  .querySelector("#botao-cancelar")
+  .addEventListener("click", function () {
+    dialogoLancamento.close();
+  });
 
 formulario.addEventListener("submit", async function (evento) {
   evento.preventDefault();
@@ -131,26 +307,21 @@ formulario.addEventListener("submit", async function (evento) {
   try {
     await criarTransacao(token, transacao);
 
-    formulario.reset();
-    document.querySelector("#campo-data").value = dataDeHoje();
-    mensagemForm.textContent = "Lançamento adicionado.";
+    dialogoLancamento.close();
+    mensagemPagina.textContent = "Lançamento adicionado.";
 
     const partes = transacao.data.split("-");
     dataAtual = new Date(Number(partes[0]), Number(partes[1]) - 1, 1);
     carregarLancamentos();
   } catch (erro) {
-    if (erro.message === "SESSAO_EXPIRADA") {
-      localStorage.removeItem("token");
-      window.location.href = "index.html";
-    } else {
-      mensagemForm.textContent = erro.message;
-    }
+    tratarErro(erro, mensagemForm);
   } finally {
     botaoAdicionar.disabled = false;
     botaoAdicionar.textContent = "Adicionar";
   }
 });
 
+// ===== Excluir =====
 async function excluir(transacao) {
   const confirmou = await confirmar(
     "Excluir lançamento?",
@@ -162,18 +333,14 @@ async function excluir(transacao) {
 
   try {
     await excluirTransacao(token, transacao.id);
-    mensagemForm.textContent = "Lançamento excluído.";
+    mensagemPagina.textContent = "Lançamento excluído.";
     carregarLancamentos();
   } catch (erro) {
-    if (erro.message === "SESSAO_EXPIRADA") {
-      localStorage.removeItem("token");
-      window.location.href = "index.html";
-    } else {
-      mensagemForm.textContent = erro.message;
-    }
+    tratarErro(erro, mensagemPagina);
   }
 }
 
+// ===== Início =====
 document.querySelector("#mes-anterior").addEventListener("click", function () {
   mudarMes(-1);
 });
@@ -181,6 +348,5 @@ document.querySelector("#mes-seguinte").addEventListener("click", function () {
   mudarMes(1);
 });
 
-document.querySelector("#campo-data").value = dataDeHoje();
 carregarCategorias();
 carregarLancamentos();
